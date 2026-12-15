@@ -59,6 +59,17 @@ jobs:
         if: steps.python.outputs.cache-hit != 'true'
         run: scripts/fetch-python.sh
 
+      - name: Cache Python packages
+        id: python-packages
+        uses: actions/cache@v5
+        with:
+          path: vendor/python-packages
+          key: python-packages-${{ hashFiles('scripts/fetch-python-packages.sh', 'scripts/build-python-packages.sh') }}
+
+      - name: Fetch Python packages
+        if: steps.python-packages.outputs.cache-hit != 'true'
+        run: scripts/fetch-python-packages.sh
+
       - name: Check NodeMobile imports
         run: scripts/check-root-imports.sh
 
