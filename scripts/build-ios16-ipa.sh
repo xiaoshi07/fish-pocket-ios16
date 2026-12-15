@@ -28,6 +28,37 @@ fi
 [ -d vendor/python-packages/iphoneos ] || scripts/fetch-python-packages.sh
 [ -d vendor/libgit2/Libgit2.xcframework ] || scripts/build-libgit2.sh
 [ -d vendor/ffmpeg/FFmpeg.xcframework ] || scripts/fetch-ffmpeg.sh
+
+# iOS 16.1 devices reject embedded frameworks whose LC_BUILD_VERSION minos is newer than the OS.
+# Upstream prebuilt NodeMobile / FFmpeg / Python packages target iOS 17: lower minos to 16.1.
+lower_bin() {
+  local bin="$1"
+  [ -f "$bin" ] || return 0
+  file "$bin" | grep -q "Mach-O" || return 0
+  local shown plat minos
+  shown=$(vtool -show-build "$bin" 2>/dev/null || true)
+  plat=$(printf '%s\n' "$shown" | awk '/ platform /{p=$2} END{print p}')
+  minos=$(printf '%s\n' "$shown" | awk '/ minos /{m=$2} END{print m}')
+  [ -n "${plat:-}" ] || return 0
+  case "$plat" in *SIMULATOR*) return 0 ;; esac
+  case "$minos" in 1[0-5].*|16.*) return 0 ;; esac
+  local ok=0
+  for p in ios 2 IOS; do
+    if vtool -set-build-version "$p" 16.1 16.1 -replace -output "$bin.new" "$bin" 2>/dev/null; then ok=1; break; fi
+  done
+  if [ "$ok" != "1" ]; then echo "warning: could not lower $bin ($plat $minos)" >&2; return 0; fi
+  mv "$bin.new" "$bin"
+  case "$bin" in
+    *.so|*.dylib) codesign --force --sign - --timestamp=none "$bin" >/dev/null 2>&1 || true ;;
+    *) codesign --force --sign - --timestamp=none "$(dirname "$bin")" >/dev/null 2>&1 || codesign --force --sign - --timestamp=none "$bin" >/dev/null 2>&1 || true ;;
+  esac
+  echo "lowered: $bin ($plat $minos -> 16.1)"
+}
+for root in vendor/nodejs-mobile/rooted vendor/ffmpeg/FFmpeg.xcframework vendor/python vendor/python-packages/iphoneos; do
+  [ -e "$root" ] || continue
+  while IFS= read -r -d '' bin; do lower_bin "$bin"; done < <(find "$root" -type f \( -name 'NodeMobile' -o -name 'FFmpeg' -o -name 'Python' -o -name '*.so' -o -name '*.dylib' \) -print0)
+done
+
 scripts/build-engine.sh
 
 # 2) Generate the Xcode project

@@ -112,6 +112,8 @@ targetTemplates:
         excludes:
           - "MiniApps/MiniAppExamples/**"
           - "KuroWorkshopRenderer/**"
+          # iOS 17+ String Catalog; iOS 16 uses the xx.lproj/AppShortcuts.strings files instead.
+          - "AppShortcuts.xcstrings"
       - path: DshIOS/KuroWorkshopRenderer
         type: folder
         buildPhase: resources

@@ -1,0 +1,12 @@
+"${applicationName} 新对话" = "${applicationName} 新對話";
+"${applicationName} 还剩多少余额" = "${applicationName} 還剩多少餘額";
+"在 ${applicationName} 里和 ${bot} 聊天" = "在 ${applicationName} 裡和 ${bot} 聊天";
+"在 ${applicationName} 里开始新对话" = "在 ${applicationName} 裡開始新對話";
+"打开 ${applicationName} 的 Bot" = "打開 ${applicationName} 的 Bot";
+"打开 ${applicationName} 的 Mini App" = "打開 ${applicationName} 的 Mini App";
+"在 ${applicationName} 里打开 DeepSeek 官方网页" = "在 ${applicationName} 裡開啟 DeepSeek 官方網頁";
+"查看 ${applicationName} 余额" = "查看 ${applicationName} 餘額";
+"用 ${applicationName} 打开 ${app}" = "用 ${applicationName} 打開 ${app}";
+"用 ${applicationName} 打开 ${bot}" = "用 ${applicationName} 打開 ${bot}";
+"用 ${applicationName} 打开 DeepSeek 官方网页" = "用 ${applicationName} 開啟 DeepSeek 官方網頁";
+"用 ${applicationName} 新建对话" = "用 ${applicationName} 新增對話";
