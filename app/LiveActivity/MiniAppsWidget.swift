@@ -4,10 +4,9 @@ import WidgetKit
 /// 我的应用 on the home screen: the apps the user picked (the newest ones until they pick),
 /// each one tap away. Opening one needs no engine.
 /// iOS 17+ 的可配置版本（AppIntentConfiguration）。
-@available(iOS 17.0, *)
 struct MiniAppsWidget: Widget {
     var body: some WidgetConfiguration {
-        AppIntentConfiguration(kind: MiniAppCatalog.widgetKind, intent: MiniAppsWidgetIntent.self, provider: MiniAppsProvider()) { entry in
+        StaticConfiguration(kind: MiniAppCatalog.widgetKind, provider: MiniAppsStaticProvider()) { entry in
             MiniAppsWidgetView(entry: entry)
         }
         .configurationDisplayName("Mini Apps")
@@ -44,17 +43,6 @@ struct MiniAppsProvider: AppIntentTimelineProvider {
     }
 }
 
-/// iOS 16 的同一小组件：没有 AppIntentConfiguration（iOS 17），用 StaticConfiguration 显示最新的 Mini App。
-struct MiniAppsStaticWidget: Widget {
-    var body: some WidgetConfiguration {
-        StaticConfiguration(kind: MiniAppCatalog.widgetKind, provider: MiniAppsStaticProvider()) { entry in
-            MiniAppsWidgetView(entry: entry)
-        }
-        .configurationDisplayName("Mini Apps")
-        .description("把你做的 Mini App 放到主屏幕上。")
-        .supportedFamilies([.systemSmall, .systemMedium])
-    }
-}
 
 struct MiniAppsStaticProvider: TimelineProvider {
     func placeholder(in context: Context) -> MiniAppsEntry {
