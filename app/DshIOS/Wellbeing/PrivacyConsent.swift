@@ -102,7 +102,7 @@ struct PrivacyConsentView: View {
                     .frame(maxWidth: .infinity)
                 }
                 // The contact fields open below the buttons: bring them up, once they are laid out.
-                .onChange(of: adult) { adult in
+                .dshOnChangeValue(of: adult) { adult in
                     guard adult == false else { return }
                     Task {
                         try? await Task.sleep(for: .milliseconds(100))

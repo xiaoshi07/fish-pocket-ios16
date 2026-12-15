@@ -182,7 +182,7 @@ struct FishPocketInvitePage: View {
                     .submitLabel(.done)
                     .focused($entryFocused)
                     .onSubmit { Task { await redeem() } }
-                    .onChange(of: entry) { failure = nil }
+                    .dshOnChangeValue(of: entry) { _ in failure = nil }
                 Button { Task { await redeem() } } label: {
                     if redeeming { ProgressView().tint(Palette.onInk) } else { Text("领取") }
                 }

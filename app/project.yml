@@ -67,6 +67,8 @@ settings:
     # Keeps the build machine's home directory out of __FILE__ in the C sources (native/git,
     # WebRTC's RTC_CHECK) of the builds that leave this Mac.
     DSH_MACRO_PREFIX_MAP: -fmacro-prefix-map=$(SRCROOT:dir:standardizepath)=.
+    # Large SwiftUI bodies: allow the type checker more time (original bodies pass on Xcode 27; this is headroom).
+    OTHER_SWIFT_FLAGS: ["$(inherited)", "-Xfrontend", "-solver-expression-time-threshold=5000"]
   configs:
     # Debug builds share one compilation cache, Xcode's own default one. Release (Xcode Cloud's
     # archives) compiles without it.

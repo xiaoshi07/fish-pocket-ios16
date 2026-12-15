@@ -462,10 +462,10 @@ private struct ActiveDeskPet: View {
             do { try await Task.sleep(for: .seconds(Double(KuroMotion.hop.frameCount) / PetAtlas.framesPerSecond)) } catch { return }
             if celebrating == seq { celebrating = nil }
         }
-        .onChange(of: celebrationCandidate) { candidate in
+        .dshOnChangeValue(of: celebrationCandidate) { candidate in
             if candidate != celebrating { celebrating = nil }
         }
-        .onChange(of: model.composer.deskPetInputRevision) {
+        .dshOnChangeValue(of: model.composer.deskPetInputRevision) { _ in
             celebrating = nil
         }
     }
@@ -745,12 +745,12 @@ private struct KuroCatSprite: View {
             .accessibilityHidden(true)
             .allowsHitTesting(false)
         }
-        .onChange(of: stroke.revision) {
+        .dshOnChangeValue(of: stroke.revision) { _ in
             guard canAnimate, let key = stroke.recentKey else { return }
             tap = key
             tapStart = Date()
         }
-        .onChange(of: canAnimate) {
+        .dshOnChangeValue(of: canAnimate) { _ in
             if !canAnimate { tap = nil }
         }
         .task(id: tapStart) {

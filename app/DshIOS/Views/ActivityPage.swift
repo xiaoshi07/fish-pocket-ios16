@@ -479,7 +479,7 @@ final class ShownJobs: ObservableObject  {
 /// conversation or Bot it was started in, so what it is for is not forgotten. A subagent's job
 /// names the conversation the subagent works for, not the brief it was handed.
 private struct JobLine: View {
-    @ObservedObject var item: ShownJobs.Item
+    let item: ShownJobs.Item
     @Binding var output: JobRow?
     @Binding var stopping: JobRow?
     let open: (RunningWork.Place) -> Void
@@ -629,7 +629,7 @@ private struct ActivityMiniApps: View {
 /// error. A tap opens the app; a swipe stops the script.
 private struct BackgroundAppLine: View {
     let app: MiniApp
-    @ObservedObject var entry: MiniAppBackground.Entry
+    let entry: MiniAppBackground.Entry
     @StateObject private var background = MiniAppBackground.shared
 
     var body: some View {

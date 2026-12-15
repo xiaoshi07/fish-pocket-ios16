@@ -47,7 +47,7 @@ struct RoomRelayView: View {
                 .task(id: replies.count) {
                     if let roomId, !replies.isEmpty { await team.loadModerationMarks(roomId: roomId) }
                 }
-                .dshOnChangeInitial(of: refused) { if refused { team.markModerated(relay: relay.call.id) } }
+                .dshOnChangeInitial(of: refused) { _ in if refused { team.markModerated(relay: relay.call.id) } }
                 // A closed round's rows do not change. The open one is read again on every team
                 // revision, and every second while its members work.
                 .task(id: relay.range == nil ? nil : team.team["revision"].double) {

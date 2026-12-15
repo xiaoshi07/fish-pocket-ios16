@@ -74,28 +74,28 @@ struct RemoteComposer: View {
             .padding(5)
             .composerSurface()
         }
-        .onChange(of: model.quoteRequest) { focused = true }
+        .dshOnChangeValue(of: model.quoteRequest) { _ in focused = true }
         // The command list is read the first time a draft could name one.
         .task(id: model.draft.hasPrefix("/") && model.canCommand) {
             if model.draft.hasPrefix("/"), model.commands.isEmpty { await model.loadCommands() }
         }
         .sheet(isPresented: trayShown(sizeClass != .regular), onDismiss: trayClosed) { tray() }
         // A popover has no `onDismiss`. A picker presented before its dismissal ends never shows.
-        .onChange(of: showTray) { open in
+        .dshOnChangeValue(of: showTray) { open in
             guard !open, sizeClass == .regular else { return }
             Task {
                 try? await Task.sleep(for: .milliseconds(450))
                 trayClosed()
             }
         }
-        .onChange(of: pickerUp) { open in
+        .dshOnChangeValue(of: pickerUp) { open in
             guard !open else { return }
             if refocus { focused = true }
             refocus = false
         }
         // The library's own identifiers (`photoLibrary`), so the tray's photo row shows these ticked.
         .photosPicker(isPresented: $showPhotos, selection: $photos, maxSelectionCount: max(1, Self.maxFiles - model.attachments.count - reading.count), matching: .any(of: [.images, .videos]), preferredItemEncoding: .current, photoLibrary: .shared())
-        .onChange(of: photos) { items in
+        .dshOnChangeValue(of: photos) { items in
             guard !items.isEmpty else { return }
             photos = []
             Task { await add(photos: items) }

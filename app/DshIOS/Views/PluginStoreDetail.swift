@@ -175,7 +175,7 @@ struct StoreEntryDetail: View {
             }
             .animation(.spring(response: 0.25, dampingFraction: 0.85), value: updatingThis)
             .animation(.spring(response: 0.25, dampingFraction: 0.85), value: update == nil)
-            .onChange(of: updated) { version in if let version { refreshListing(until: version) } }
+            .dshOnChangeValue(of: updated) { version in if let version { refreshListing(until: version) } }
         } else if entry.installable, !removed, let version = entry.version {
             Button("安装 \(entry.versionNumber)") { install(MarketChoice(entry: entry.json, version: version)) }
                 .buttonStyle(.capsule(height: 48))

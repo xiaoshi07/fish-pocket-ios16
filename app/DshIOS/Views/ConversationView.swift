@@ -223,7 +223,7 @@ struct ConversationView: View {
                 .animation(.easeOut(duration: 0.2), value: model.loaded)
             }
             // The first read in: open at the last message.
-            .onChange(of: model.loaded) { loaded in
+            .dshOnChangeValue(of: model.loaded) { loaded in
                 if loaded { atBottom = true; scrollToBottom(proxy, animated: false) }
             }
             .environment(\.timelineScroll, TimelineScroll(scrollBox, top: timelineTop) { id in
@@ -258,7 +258,7 @@ struct ConversationView: View {
             }
             // A group round's replies are rows of the group's book (ds-bot 0.3.8), not events of this
             // session, whose own turn ends at once: follow them as a running turn is followed.
-            .onChange(of: botTimeline?.room == true ? app.botTeam.relayRowCount : 0) { _ in if atBottom { scrollToBottom(proxy) } }
+            .dshOnChangeValue(of: botTimeline?.room == true ? app.botTeam.relayRowCount : 0) { _ in if atBottom { scrollToBottom(proxy) } }
             .overlay(alignment: .bottomTrailing) {
                 // Animated here, not on the scroll view: its rows must not animate with the buttons.
                 ZStack {
@@ -493,11 +493,11 @@ struct ConversationView: View {
         // (`WorkbenchRoom`). Said by the conversation on screen only: one pushed over another (a
         // Bot's chat over a group) speaks for the list while it is on top, and the one under it
         // says again as it comes back.
-        .onChange(of: workbenchOpen) { open in
+        .dshOnChangeValue(of: workbenchOpen) { open in
             shareRoom()
             if inFront { open ? openWorkbenches?.opened(sessionId) : openWorkbenches?.closed(sessionId) }
         }
-        .onChange(of: splitSidebar.roomCheck) { shareRoom() }
+        .dshOnChangeValue(of: splitSidebar.roomCheck) { _ in shareRoom() }
         .onAppear {
             inFront = true
             // iPhone Duo: open again what the fold closed by making the page again (`OpenWorkbenches`).
@@ -508,12 +508,12 @@ struct ConversationView: View {
             inFront = false
             if workbenchOpen { openWorkbenches?.closed(sessionId) }
         }
-        .onChange(of: splitSidebar.listBack) { if inFront, workbenchOpen, workbenchBeside { workbenchOpen = false } }
-        .onChange(of: workbenchTab) { tab in WorkbenchTab.last = tab }
+        .dshOnChangeValue(of: splitSidebar.listBack) { _ in if inFront, workbenchOpen, workbenchBeside { workbenchOpen = false } }
+        .dshOnChangeValue(of: workbenchTab) { tab in WorkbenchTab.last = tab }
         .focusedSceneValue(\.workbenchCommands, WorkbenchCommands(workbenchCommandsBox, available: !blank && hasTools && !inChat(model), toggle: toggleWorkbench, open: openWorkbench))
         // The sheet leaves the background live, so the composer keeps its focus and the
         // keyboard would stay over the sheet; an answer comes first.
-        .onChange(of: presentedInteractionId(model)) { id in if id != nil { dismissKeyboard() } }
+        .dshOnChangeValue(of: presentedInteractionId(model)) { id in if id != nil { dismissKeyboard() } }
         // An approval or question arriving: the one alert-like tap (as the web's warning tone).
         .dshOnChange(of: waitingInteraction(model)?.id) { old, new in
             if let new, new != old { Haptics.warning() }
@@ -1318,13 +1318,13 @@ private struct TimelineFollow: View {
 
     var body: some View {
         Color.clear
-            .onChange(of: model.items.last?.id) { _ in
+            .dshOnChangeValue(of: model.items.last?.id) { _ in
                 if case .user? = model.items.last { ownMessage() }
             }
-            .onChange(of: model.composer.bubbles.last?.id) { id in if id != nil { ownMessage() } }
+            .dshOnChangeValue(of: model.composer.bubbles.last?.id) { id in if id != nil { ownMessage() } }
             // A message queued or steered while the agent works shows at the foot: brought into view.
             .dshOnChange(of: queued) { old, new in if !Set(new).subtracting(old).isEmpty { ownMessage() } }
-            .onChange(of: model.running) { running in if running { turnStarted() } }
+            .dshOnChangeValue(of: model.running) { running in if running { turnStarted() } }
     }
 }
 
@@ -2196,8 +2196,8 @@ struct ReasoningSheet: View {
             translation.update(latest, running: model.reasoningStreaming(id))
             await translation.prepare()
         }
-        .onChange(of: text) { translation?.update(text, running: model?.reasoningStreaming(id) ?? false) }
-        .onChange(of: model?.reasoningStreaming(id)) { streaming in translation?.update(latest, running: streaming ?? false) }
+        .dshOnChangeValue(of: text) { _ in translation?.update(text, running: model?.reasoningStreaming(id) ?? false) }
+        .dshOnChangeValue(of: model?.reasoningStreaming(id)) { streaming in translation?.update(latest, running: streaming ?? false) }
         .onDisappear { translation?.cancel() }
     }
 }

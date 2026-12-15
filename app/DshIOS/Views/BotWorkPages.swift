@@ -300,7 +300,7 @@ struct RoomAvatarSheet: View {
                 .navigationTitle("群头像")
                 .navigationBarTitleDisplayMode(.inline)
                 .closeButton(dismiss)
-                .onChange(of: photo) { item in
+                .dshOnChangeValue(of: photo) { item in
                     guard let item else { return }
                     Task {
                         defer { photo = nil }

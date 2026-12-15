@@ -774,7 +774,7 @@ private struct FocusTap: UIViewRepresentable {
 private struct DockReport: ViewModifier {
     /// The fallback edge of a tab's pages rather than a dock of its own.
     var edge = false
-    @Environment(\.dshAppModel) private var docks: BottomDocks?
+    @Environment(\.dshBottomDocks) private var docks: BottomDocks?
     @State private var id = UUID()
 
     func body(content: Content) -> some View {

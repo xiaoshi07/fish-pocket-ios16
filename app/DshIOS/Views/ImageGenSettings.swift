@@ -1439,7 +1439,7 @@ struct ImageGenSubscriptionPage: View {
             guard waiting else { return }
             await model.followSignIns()
         }
-        .onChange(of: account.state) { state in
+        .dshOnChangeValue(of: account.state) { state in
             guard state == .signedIn, page != nil else { return }
             InAppSafari.close(page)
             page = nil
@@ -1447,7 +1447,7 @@ struct ImageGenSubscriptionPage: View {
             Haptics.success()
             Task { await model.refreshStudio() }
         }
-        .onChange(of: scenePhase) { phase in
+        .dshOnChangeValue(of: scenePhase) { phase in
             if phase == .active { Task { await model.refreshAccounts() } }
         }
     }

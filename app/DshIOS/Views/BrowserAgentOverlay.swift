@@ -26,7 +26,7 @@ struct BrowserAgentOverlay: View {
             .allowsHitTesting(false)
             .accessibilityHidden(true)
             .dshOnChangeInitial(of: state) { state in model.showEffects(state) }
-            .onChange(of: running) { now in
+            .dshOnChangeValue(of: running) { now in
                 // The turn is over: nothing is left at the page.
                 if !now, presence.action == nil { presence.finish() }
             }

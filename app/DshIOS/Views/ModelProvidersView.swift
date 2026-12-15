@@ -387,7 +387,7 @@ private struct APIKeyField: View {
                 .accessibilityLabel(revealed ? "隐藏密钥" : "显示密钥")
             }
         }
-        .onChange(of: text) { _ in revealed = false }
+        .dshOnChangeValue(of: text) { _ in revealed = false }
     }
 }
 
@@ -543,7 +543,7 @@ private struct ProviderEditor: View {
                     OwnServiceFooter()
                 }
             }
-            .onChange(of: attempts) { _ in
+            .dshOnChangeValue(of: attempts) { _ in
                 withAnimation { proxy.scrollTo(failedAt == .key ? Self.keyAnchor : Self.failureAnchor, anchor: .center) }
             }
         }

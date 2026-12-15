@@ -7,7 +7,7 @@ struct CustomVoiceSection: View {
     /// The id of the voice picked where the list is.
     let selected: String?
     /// What the sample line says it is for.
-    @ObservedObject var purpose: VoicePreview.Purpose = .call
+    var purpose: VoicePreview.Purpose = .call
     let select: (CallVoice) -> Void
     @EnvironmentObject private var app: AppModel
     @StateObject private var custom = CustomVoices.shared
@@ -77,7 +77,7 @@ struct CustomVoiceSection: View {
 /// heard once before it can be saved, so a wrong id, the wrong resource or a 声音复刻 not opened
 /// shows here, with Volcengine's reason, and not in the middle of a call.
 struct CustomVoiceEditorPage: View {
-    @ObservedObject var purpose: VoicePreview.Purpose
+    let purpose: VoicePreview.Purpose
     /// The voice saved: picked where the list is.
     let added: (CallVoice) -> Void
     @EnvironmentObject private var app: AppModel
@@ -164,8 +164,8 @@ struct CustomVoiceEditorPage: View {
             }
         }
         // Another id or resource has not been heard yet.
-        .onChange(of: draft?.id) { changed() }
-        .onChange(of: draft?.resource) { changed() }
+        .dshOnChangeValue(of: draft?.id) { _ in changed() }
+        .dshOnChangeValue(of: draft?.resource) { _ in changed() }
         .onDisappear { preview.stop() }
     }
 

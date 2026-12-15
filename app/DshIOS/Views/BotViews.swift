@@ -620,7 +620,7 @@ struct BotSetupView: View {
             .readableWidth()
         }
         .safeAreaInset(edge: .bottom) { action.padding(.horizontal, 20).padding(.bottom, 12).background(Palette.background) }
-        .onChange(of: team.status) { status in if status == .ready { Haptics.success() } }
+        .dshOnChangeValue(of: team.status) { status in if status == .ready { Haptics.success() } }
     }
 
     @ViewBuilder
@@ -732,8 +732,8 @@ struct BotLookPreview: View {
         }
         .buttonStyle(.plain)
         .accessibilityHidden(true)
-        .onChange(of: shape) { _ in pop() }
-        .onChange(of: color) { _ in pop() }
+        .dshOnChangeValue(of: shape) { _ in pop() }
+        .dshOnChangeValue(of: color) { _ in pop() }
     }
 
     private func pop() {
@@ -832,11 +832,11 @@ struct BotCreateSheet: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .saveToolbar(canSave: !name.trimmingCharacters(in: .whitespaces).isEmpty, saving: saving, cancel: { dismiss() }) { create() }
                 .onAppear { if color == nil { color = team.colorKeys.filter { !["charcoal", "graphite", "black", "gray", "brown"].contains($0) }.randomElement() } }
-                .onChange(of: name) { refused.remove(.bot) }
-                .onChange(of: role) { refused.remove(.botRole) }
-                .onChange(of: instructions) { refused.remove(.botInstructions) }
-                .onChange(of: brief) { refused.remove(.botBrief) }
-                .onChange(of: photo) { item in
+                .dshOnChangeValue(of: name) { _ in refused.remove(.bot) }
+                .dshOnChangeValue(of: role) { _ in refused.remove(.botRole) }
+                .dshOnChangeValue(of: instructions) { _ in refused.remove(.botInstructions) }
+                .dshOnChangeValue(of: brief) { _ in refused.remove(.botBrief) }
+                .dshOnChangeValue(of: photo) { item in
                     guard let item else { return }
                     Task {
                         defer { photo = nil }
@@ -989,8 +989,8 @@ struct RoomCreateSheet: View {
                 .navigationTitle("新建群聊")
                 .navigationBarTitleDisplayMode(.inline)
                 .saveToolbar(canSave: (2...12).contains(members.count), saving: saving, cancel: { dismiss() }) { create() }
-                .onChange(of: name) { refused.remove(.group) }
-                .onChange(of: first) { refused.remove(.groupBrief) }
+                .dshOnChangeValue(of: name) { _ in refused.remove(.group) }
+                .dshOnChangeValue(of: first) { _ in refused.remove(.groupBrief) }
                 .dshOnChange(of: refused) { old, new in
                     // To the first text turned down.
                     guard new.count > old.count, let first = [NameCheck.Kind.group, .groupBrief].first(where: new.contains) else { return }

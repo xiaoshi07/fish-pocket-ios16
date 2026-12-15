@@ -583,7 +583,7 @@ private struct CallWaitingCard: View {
 }
 
 private struct CallNoticeCapsule: View {
-    @ObservedObject var notice: VoiceCall.Notice
+    let notice: VoiceCall.Notice
 
     var body: some View {
         HStack(spacing: 8) {

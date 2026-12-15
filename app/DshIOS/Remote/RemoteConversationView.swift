@@ -91,10 +91,10 @@ struct RemoteConversationView: View {
                 inlineSelection.tapped(at: tap.location)
                 if !inlineSelection.isActive { dismissKeyboard() }
             })
-            .onChange(of: model.rows.last?.id) { _ in
+            .dshOnChangeValue(of: model.rows.last?.id) { _ in
                 if case .user? = model.rows.last { atBottom = true; scrollToBottom(proxy) }
             }
-            .onChange(of: model.busy) { busy in if busy, atBottom { scrollToBottom(proxy) } }
+            .dshOnChangeValue(of: model.busy) { busy in if busy, atBottom { scrollToBottom(proxy) } }
             .overlay(alignment: .bottomTrailing) {
                 ZStack {
                     if !atBottom, !model.rows.isEmpty {
@@ -153,13 +153,13 @@ struct RemoteConversationView: View {
                 detail = item
             }
         )))
-        .onChange(of: presented(model)?.id) { id in if id != nil { dismissKeyboard() } }
+        .dshOnChangeValue(of: presented(model)?.id) { id in if id != nil { dismissKeyboard() } }
         .dshOnChange(of: waiting(model)?.id) { old, new in if let new, new != old { Haptics.warning() } }
-        .onChange(of: model.optionsRequest) { panel = .options }
+        .dshOnChangeValue(of: model.optionsRequest) { _ in panel = .options }
         // Archived from here or from another device: the main view moves on, as with a local session.
-        .onChange(of: model.meta?.archived) { archived in if archived == true { selection = nil } }
+        .dshOnChangeValue(of: model.meta?.archived) { archived in if archived == true { selection = nil } }
         // Read once it is on screen, and again when a turn ends while it is.
-        .dshOnChangeInitial(of: "\(model.meta?.unread == true)-\(scenePhase == .active)") {
+        .dshOnChangeInitial(of: "\(model.meta?.unread == true)-\(scenePhase == .active)") { _ in
             if scenePhase == .active { app.remote.markRead(sessionId) }
         }
         .cardSheet(item: interactionBinding(model), isCard: \.isCard) { sheet(for: $0, model) }
@@ -182,7 +182,7 @@ struct RemoteConversationView: View {
         } message: { enable in
             Text(takeoverMessage(enable, model))
         }
-        .onChange(of: model.notice) { text in
+        .dshOnChangeValue(of: model.notice) { text in
             guard let text else { return }
             model.notice = nil
             app.showToast(text, tone: .warning)

@@ -40,7 +40,7 @@ struct DshIOSApp: App {
                 .onAppear { if !PrivacyConsent.shared.needed { engine.start() } }
         }
         .commands { ShellCommands() }
-        .onChange(of: scenePhase) { phase in
+        .dshOnChangeValue(of: scenePhase) { phase in
             // Shared from another app, but the link did not bring the app up: it is taken now.
             if phase == .active, let id = ShareInbox.waiting().first {
                 LinkInbox.shared.request = LinkRequest(link: .share(id))
@@ -129,12 +129,12 @@ struct RootView: View {
                 if DshLink(url: url) == .call { CallCenter.shared.expand(); return }
                 if let parsed = DshLink(url: url) { follow(LinkRequest(link: parsed)) }
             }
-            .dshOnChangeInitial(of: inbox.request?.token) {
+            .dshOnChangeInitial(of: inbox.request?.token) { _ in
                 guard let request = inbox.request else { return }
                 inbox.request = nil
                 follow(request)
             }
-            .onChange(of: consent.needed) { needed in
+            .dshOnChangeValue(of: consent.needed) { needed in
                 guard !needed else { return }
                 engine.start()
                 if let request = held {

@@ -60,7 +60,7 @@ final class BrowserPage: NSObject, ObservableObject {
     /// Every tab of every conversation's browser shares one store of its own, kept across launches, so a site
     /// signed in to once stays signed in, for the user and for the agent. It is apart from the default store,
     /// where the engine's web view keeps its session cookie, and from Safari, which no app can read.
-    static let store = WKWebsiteDataStore(forIdentifier: UUID(uuidString: "8E4C2D1A-5B7F-4A3E-9C6D-2F1B0A9E7D45")!)
+    static let store = WKWebsiteDataStore.dshStore(forIdentifier: UUID(uuidString: "8E4C2D1A-5B7F-4A3E-9C6D-2F1B0A9E7D45")!)
 
     /// Sign out of every site: cookies, storage and caches of all the conversations' browsers.
     static func clearWebsiteData() async {
@@ -460,7 +460,7 @@ struct WorkbenchBrowser: View {
         }
         // Minor mode: the pages, here and full screen, wait for the guardian.
         .guardianLocked("未成年人模式下，浏览网页要监护人输入密码。")
-        .onChange(of: model.selectedId) { _ in model.reviveSelected() }
+        .dshOnChangeValue(of: model.selectedId) { _ in model.reviveSelected() }
         .onDisappear {
             // The conversation was archived while its page was on screen, where it was left alone:
             // once it is put away, it goes too. After a moment, when the page has left the window.
@@ -510,7 +510,7 @@ private struct BrowserPageView: View {
         }
         .sheet(isPresented: $showingTabs) { BrowserTabsSheet(model: model) }
         .onAppear(perform: takeFocus)
-        .onChange(of: showingTabs) { showing in if !showing { takeFocus() } }
+        .dshOnChangeValue(of: showingTabs) { showing in if !showing { takeFocus() } }
     }
 
     /// A blank tab the user just opened: the cursor goes to its address bar, once nothing covers it.

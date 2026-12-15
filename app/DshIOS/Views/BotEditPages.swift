@@ -50,7 +50,7 @@ struct BotTextPage: View {
         .navigationBarTitleDisplayMode(.inline)
         .saveToolbar(canSave: canSave(trimmed, over: over), saving: saving) { commit(trimmed) }
         .onAppear { text = value; focused = true }
-        .onChange(of: text) { refused = false }
+        .dshOnChangeValue(of: text) { _ in refused = false }
     }
 
     private func canSave(_ trimmed: String, over: Bool) -> Bool {
@@ -202,7 +202,7 @@ struct BotAppearanceSheet: View {
                 .navigationTitle("头像")
                 .navigationBarTitleDisplayMode(.inline)
                 .closeButton(dismiss)
-                .onChange(of: photo) { item in
+                .dshOnChangeValue(of: photo) { item in
                     guard let item else { return }
                     Task {
                         defer { photo = nil }

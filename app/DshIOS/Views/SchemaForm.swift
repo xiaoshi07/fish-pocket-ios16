@@ -613,7 +613,7 @@ private struct CommitTextField: View {
             .focused($focused)
             .submitLabel(.done)
             .onSubmit { focused = false }
-            .onChange(of: focused) { now in if !now { commit() } }
+            .dshOnChangeValue(of: focused) { now in if !now { commit() } }
             .onDisappear { if focused { commit() } }
     }
 }
@@ -657,7 +657,7 @@ private struct NumberField: View {
             FieldNotes(node: node, problem: problem)
         }
         .onAppear { text = format(stored) }
-        .onChange(of: stored) { value in text = format(value); problem = nil }
+        .dshOnChangeValue(of: stored) { value in text = format(value); problem = nil }
     }
 
     private var placeholder: String {
@@ -739,7 +739,7 @@ private struct StringField: View {
                     .frame(minHeight: 90)
                     .font(node.role == "markdown" ? .body.monospaced() : .body)
                     .focused($editorFocused)
-                    .onChange(of: editorFocused) { now in if !now { commit() } }
+                    .dshOnChangeValue(of: editorFocused) { now in if !now { commit() } }
                     .onDisappear { if editorFocused { commit() } }
             case "datetime", "date", "time":
                 DatePicker(selection: Binding(get: { Self.parseDate(stored) ?? Date() }, set: { context.save(path, .string(Self.formatDate($0, role: node.role))) }),
@@ -760,7 +760,7 @@ private struct StringField: View {
             FieldNotes(node: node, problem: problem)
         }
         .onAppear { text = stored ?? "" }
-        .onChange(of: stored) { value in text = value ?? ""; problem = nil }
+        .dshOnChangeValue(of: stored) { value in text = value ?? ""; problem = nil }
     }
 
     private func commit() {

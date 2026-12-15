@@ -47,9 +47,9 @@ struct KeepAliveSection: View {
         } footer: {
             Text([footer, app.chatAppsNote(keepingAlive: silentAudio)].compactMap { $0 }.joined(separator: "\n"))
         }
-        .onChange(of: onDemand) { BackgroundKeeper.shared.settingsChanged() }
-        .onChange(of: silentAudio) { BackgroundKeeper.shared.settingsChanged() }
-        .onChange(of: continuedProcessing) { BackgroundKeeper.shared.settingsChanged() }
+        .dshOnChangeValue(of: onDemand) { _ in BackgroundKeeper.shared.settingsChanged() }
+        .dshOnChangeValue(of: silentAudio) { _ in BackgroundKeeper.shared.settingsChanged() }
+        .dshOnChangeValue(of: continuedProcessing) { _ in BackgroundKeeper.shared.settingsChanged() }
     }
 
     /// 任务续跑 is on and available (BackgroundKeeper's continued task needs iOS 26).

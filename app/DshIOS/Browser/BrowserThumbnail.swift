@@ -229,7 +229,7 @@ struct BrowserThumbnail: View {
         .transition(.opacity.combined(with: .scale(scale: 0.8, anchor: .bottomLeading)))
         .onAppear { browser.watchThumbnail(true) }
         .onDisappear { browser.watchThumbnail(false) }
-        .onChange(of: browser.selectedId) { _ in browser.thumbnailStale(settle: 0) }
+        .dshOnChangeValue(of: browser.selectedId) { _ in browser.thumbnailStale(settle: 0) }
     }
 
     private func label(site: String?) -> Text {

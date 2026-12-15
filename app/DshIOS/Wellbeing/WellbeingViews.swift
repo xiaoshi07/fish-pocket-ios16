@@ -8,8 +8,8 @@ import SwiftUI
 /// emergency contact and minor mode for a guardian to set up.
 struct BotNoticeSheet: View {
     @State private var adult: Bool?
-    @State private var name = ""
-    @State private var phone = ""
+    @State private var name = Wellbeing.shared.settings.contact?.name ?? ""
+    @State private var phone = Wellbeing.shared.settings.contact?.phone ?? ""
     @State private var path: [Step] = []
     /// Bumped by 「先选择你的年龄」: the page goes to the choice and shakes it, as the consent page does.
     @State private var ageNudge = 0
@@ -201,8 +201,8 @@ struct WellbeingPage: View {
 
 struct EmergencyContactPage: View {
     @Environment(\.dismiss) private var dismiss
-    @StateObject private var name = Wellbeing.shared.settings.contact?.name ?? ""
-    @StateObject private var phone = Wellbeing.shared.settings.contact?.phone ?? ""
+    @State private var name = ""
+    @State private var phone = ""
 
     var body: some View {
         List {
@@ -436,7 +436,7 @@ struct ConversationWellbeing: ViewModifier {
 
 /// A reminder while the call screen is open, in place of the alert, so the call goes on.
 struct WellbeingCallCard: View {
-    @ObservedObject var reminder: Wellbeing.Reminder
+    let reminder: Wellbeing.Reminder
 
     var body: some View {
         HStack(spacing: 12) {

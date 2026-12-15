@@ -310,7 +310,7 @@ private struct InstallRegistryPage: View {
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                        .onChange(of: customURL) { url in task.choose(.custom(url)) }
+                        .dshOnChangeValue(of: customURL) { url in task.choose(.custom(url)) }
                     if task.registryError {
                         Text("请输入以 http:// 或 https:// 开头的地址").font(.caption).foregroundStyle(Palette.removed)
                     }
@@ -583,7 +583,7 @@ private struct InstallDone: View {
         VStack(alignment: .leading, spacing: 16) {
             InstallSubject()
             if let wait = task.restartWait {
-                VStack(alignment: .leading, spacing: 12) { EngineRestartSteps(wait: wait, over: task.restarted) }
+                VStack(alignment: .leading, spacing: 12) { EngineRestartSteps(wait: wait, over: self.task.restarted) }
                     .stepsCard()
             }
             ForEach(Array(notes.enumerated()), id: \.offset) { _, note in
@@ -635,7 +635,7 @@ private struct InstallEnabling: View {
             InstallSubject()
             VStack(alignment: .leading, spacing: 12) {
                 StepRow(text: String(localized: "启用插件"), state: task.restartWait != nil || task.enableDone ? .done : .active)
-                if let wait = task.restartWait { EngineRestartSteps(wait: wait, over: task.restarted) }
+                if let wait = task.restartWait { EngineRestartSteps(wait: wait, over: self.task.restarted) }
             }
             .stepsCard()
         }
@@ -648,7 +648,7 @@ private struct InstallEnabling: View {
 /// conversations first, as ios-host does) and the plugins loading again.
 private struct EngineRestartSteps: View {
     @EnvironmentObject private var app: AppModel
-    @ObservedObject var wait: PluginInstallTask.RestartWait
+    let wait: PluginInstallTask.RestartWait
     /// The restart came and went: both steps done.
     let over: Bool
 

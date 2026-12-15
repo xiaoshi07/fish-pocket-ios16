@@ -260,7 +260,7 @@ final class MiniAppStore: ObservableObject  {
     func delete(_ app: MiniApp) async {
         MiniAppBackground.shared.stop(app.id)
         try? FileManager.default.removeItem(at: app.folder)
-        try? await WKWebsiteDataStore.remove(forIdentifier: app.dataStoreId)
+        await WKWebsiteDataStore.dshRemove(forIdentifier: app.dataStoreId)
         MiniAppGrants.shared.forget(app.id)
         MiniAppPin.shared.forget(app.id)
         await MiniAppAgent.shared.forget(app.id)

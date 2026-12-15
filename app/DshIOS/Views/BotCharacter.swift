@@ -104,7 +104,7 @@ struct BotCharacter: Identifiable {
         BotCharacter(id: "squircle", body: Draw.superellipse(centre: (50, 50), radius: 41, power: 4.2), eyes: Eyes(x: 50, y: 50)),
         BotCharacter(id: "hex", body: Draw.star(points: 3, outer: 45, inner: 45, centre: (50, 50), radius: 10), eyes: Eyes(x: 50, y: 50)),
         BotCharacter(id: "moon",
-                     body: Draw.circle(50, 50, 42).subtracting(Draw.circle(75, 31, 33)),
+                     body: Draw.circle(50, 50, 42).dshSubtracting(Draw.circle(75, 31, 33)),
                      eyes: Eyes(x: 36, y: 62, gap: 15, width: 8.5, height: 14)),
         BotCharacter(id: "wave", body: Draw.hemmed, eyes: Eyes(x: 50, y: 45)),
         BotCharacter(id: "zed",
@@ -116,11 +116,11 @@ struct BotCharacter: Identifiable {
                      patches: [Patch(path: Path(ellipseIn: CGRect(x: 5, y: 46, width: 90, height: 34)), dark: true, opacity: 0.14)]),
         BotCharacter(id: "plus", body: Draw.join(Draw.box(33, 9, 34, 82, 12), Draw.box(9, 33, 82, 34, 12)), eyes: Eyes(x: 50, y: 50, gap: 18, width: 9.5, height: 16)),
         BotCharacter(id: "magnet",
-                     body: Draw.join(Draw.box(14, 9, 72, 48, 7), Draw.circle(50, 54, 36)).subtracting(Draw.join(Draw.box(38, 0, 24, 50, 0), Draw.circle(50, 50, 12))),
+                     body: Draw.join(Draw.box(14, 9, 72, 48, 7), Draw.circle(50, 54, 36)).dshSubtracting(Draw.join(Draw.box(38, 0, 24, 50, 0), Draw.circle(50, 50, 12))),
                      eyes: Eyes(x: 50, y: 76, gap: 20, width: 9, height: 14),
                      patches: [Patch(path: Draw.box(10, 5, 80, 17, 0), opacity: 0.55)]),
         BotCharacter(id: "pebbles", body: Draw.join(Draw.circle(50, 65, 28), Draw.circle(29, 36, 17), Draw.circle(67, 30, 20)), eyes: Eyes(x: 50, y: 67, gap: 22, width: 10.5, height: 18)),
-        BotCharacter(id: "ring", body: Draw.circle(50, 52, 41).subtracting(Draw.circle(50, 31, 11)), eyes: Eyes(x: 50, y: 64, gap: 24, width: 10.5, height: 18)),
+        BotCharacter(id: "ring", body: Draw.circle(50, 52, 41).dshSubtracting(Draw.circle(50, 31, 11)), eyes: Eyes(x: 50, y: 64, gap: 24, width: 10.5, height: 18)),
         BotCharacter(id: "gem",
                      body: Draw.polygon([(30, 13), (70, 13), (93, 40), (50, 93), (7, 40)], radius: 7),
                      eyes: Eyes(x: 50, y: 50, gap: 22, width: 10, height: 17),
@@ -143,7 +143,7 @@ private enum Draw {
     }
 
     static func join(_ first: Path, _ others: Path...) -> Path {
-        others.reduce(first) { $0.union($1) }
+        others.reduce(first) { $0.dshUnion($1) }
     }
 
     static func turned(_ path: Path, by degrees: Double, about pivot: (Double, Double)) -> Path {
@@ -210,7 +210,7 @@ private enum Draw {
     /// Five round petals about the bloom's middle.
     static let petals: Path = (0..<5).reduce(Path()) { path, index in
         let angle = Double(index) * 72 - 90
-        return path.union(circle(50 + 26 * cos(angle * .pi / 180), 52 + 26 * sin(angle * .pi / 180), 20))
+        return path.dshUnion(circle(50 + 26 * cos(angle * .pi / 180), 52 + 26 * sin(angle * .pi / 180), 20))
     }
 
     /// The acorn's cap: a wide dome over the nut.
@@ -426,7 +426,7 @@ struct BotMark: View {
         .allowsHitTesting(false)
         .onAppear { if mood == .alert { act = Act(kind: .hops) } }
         .dshOnChange(of: mood) { old, new in turned(from: old, to: new) }
-        .onChange(of: poke) { act = Act(kind: .poke) }
+        .dshOnChangeValue(of: poke) { _ in act = Act(kind: .poke) }
         .task(id: act) { await finishAct() }
     }
 
@@ -543,7 +543,7 @@ struct BotPictureMotion: ViewModifier {
                 .offset(y: stance.dy * size / 100)
         }
         .onAppear { if mood == .alert { hopsFrom = .now } }
-        .onChange(of: mood) { hopsFrom = mood == .alert ? .now : nil }
+        .dshOnChangeValue(of: mood) { _ in hopsFrom = mood == .alert ? .now : nil }
         .task(id: hopsFrom) {
             guard hopsFrom != nil else { return }
             try? await Task.sleep(for: .seconds(1.1))

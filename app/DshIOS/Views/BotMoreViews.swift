@@ -512,7 +512,7 @@ struct GoalDraftSheet: View {
             }
             .navigationTitle("设定目标")
             .navigationBarTitleDisplayMode(.inline)
-            .onChange(of: text) { refused = false }
+            .dshOnChangeValue(of: text) { _ in refused = false }
             .saveToolbar(canSave: !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && text.count <= 2000, saving: saving, cancel: { dismiss() }) {
                 saving = true
                 Task {

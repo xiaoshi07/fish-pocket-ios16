@@ -70,7 +70,7 @@ private struct SettingsList: View {
             } footer: {
                 Text("关掉后，主屏幕和锁屏小组件只显示数量和状态。设备锁定时，标题总会被打码。")
             }
-            .onChange(of: widgetTitles) { WidgetSnapshotWriter.shared.refresh() }
+            .dshOnChangeValue(of: widgetTitles) { _ in WidgetSnapshotWriter.shared.refresh() }
 
             Section {
                 if let theme = mirror.namespace("ui-theme") {
@@ -97,7 +97,7 @@ private struct SettingsList: View {
                     Label("语言", systemImage: "globe")
                 }
                 .pickerValueTint()
-                .onChange(of: languageChoice) { value in
+                .dshOnChangeValue(of: languageChoice) { value in
                     AppLanguage.chosen = value == "system" ? nil : value
                     languageChanged = true
                 }
@@ -120,7 +120,7 @@ private struct SettingsList: View {
             if Telemetry.available {
                 Section {
                     Toggle(isOn: $telemetryOn) { Label("使用统计", systemImage: "chart.bar") }
-                        .onChange(of: telemetryOn) { on in Telemetry.setEnabled(on) }
+                        .dshOnChangeValue(of: telemetryOn) { on in Telemetry.setEnabled(on) }
                 } footer: {
                     Text("默认关闭。打开后发送功能的使用和出错情况，用来改进 App 和排查问题，不包含聊天记录、文件和你写的任何内容。登录 Fish Pocket 账号时，统计会和你的账号对应。")
                 }

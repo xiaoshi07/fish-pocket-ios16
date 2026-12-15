@@ -543,7 +543,7 @@ struct MiniAppPermissionsView: View {
         .navigationTitle("miniapp.permissions")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: readIOS)
-        .onChange(of: scenePhase) { phase in if phase == .active { readIOS() } }
+        .dshOnChangeValue(of: scenePhase) { phase in if phase == .active { readIOS() } }
     }
 
     private func readIOS() {

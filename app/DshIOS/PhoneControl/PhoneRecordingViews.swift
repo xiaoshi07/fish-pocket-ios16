@@ -42,7 +42,7 @@ struct PhoneRecordingCards: View {
 
 /// The recording as it was, played at 2× by default: operating a phone is slow to watch.
 struct PhoneRecordingSheet: View {
-    @ObservedObject var recording: PhoneRecorder.Recording
+    let recording: PhoneRecorder.Recording
     @Environment(\.dismiss) private var dismiss
     @State private var sharing = false
     @State private var confirmingDelete = false
@@ -115,7 +115,7 @@ private struct RecordingPlayer: UIViewControllerRepresentable {
 /// Sharing puts the recording in our frame; the user picks the speed and whether their
 /// own words appear on it.
 struct PhoneRecordingShareSheet: View {
-    @ObservedObject var recording: PhoneRecorder.Recording
+    let recording: PhoneRecorder.Recording
     @Environment(\.dismiss) private var dismiss
     @State private var speed: Double = 2
     @State private var showRequest = true

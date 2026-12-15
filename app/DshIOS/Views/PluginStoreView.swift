@@ -34,7 +34,7 @@ struct PluginStoreView: View {
         // An install sheet opened from 发现 closes onto the plugin it just enabled, marked in 已安装.
         // From a plugin's page pushed over this one, back still leads to the list it came from;
         // a hidden install that finishes later leaves the page the user is on alone.
-        .onChange(of: manager.highlight) { name in
+        .dshOnChangeValue(of: manager.highlight) { name in
             guard name != nil, onScreen, app.pluginInstall.open, tab != "installed" else { return }
             searching = false
             tab = "installed"
@@ -60,7 +60,7 @@ struct PluginStoreView: View {
             guard model.readiness == .ready else { return }
             await model.market.loadIndexes(app)
         }
-        .onChange(of: manager.marketEnabled) { enabled in
+        .dshOnChangeValue(of: manager.marketEnabled) { enabled in
             if !enabled { model.marketTurnedOff() } else if model.readiness == .off { Task { await model.prepare(app) } }
         }
         .followSettings()
@@ -155,8 +155,8 @@ private struct StoreDiscoverPage: View {
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         .sheet(item: $choice) { StoreInstallConfirm(choice: $0, marketTitle: localized(market.result?["title"] ?? .null)) }
-        .onChange(of: searchFocused) { updateSearching() }
-        .onChange(of: search) { updateSearching() }
+        .dshOnChangeValue(of: searchFocused) { _ in updateSearching() }
+        .dshOnChangeValue(of: search) { _ in updateSearching() }
         // Keystrokes settle for 250 ms before a read.
         .task(id: search) {
             guard search != market.query.text else { return }
@@ -817,7 +817,7 @@ struct StoreSourcesSheet: View {
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
-                        .onChange(of: draft) { _ in market.clearSourceFailure() }
+                        .dshOnChangeValue(of: draft) { _ in market.clearSourceFailure() }
                     if !draft.isEmpty, let failure = failureText { Text(failure).font(.caption).foregroundStyle(Palette.removed) }
                     Button("添加") {
                         let url = draft.trimmingCharacters(in: .whitespaces)

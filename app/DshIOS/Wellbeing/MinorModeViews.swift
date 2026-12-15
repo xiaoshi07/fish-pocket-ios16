@@ -82,7 +82,7 @@ struct MinorModePage: View {
                 }
             }
         }
-        .onChange(of: entry) { code in
+        .dshOnChangeValue(of: entry) { code in
             guard code.count == 4 else { return }
             if wellbeing.checks(code) {
                 Haptics.success()
@@ -288,7 +288,7 @@ struct MinorSetupPage: View {
 
 /// One alert on the guardian's page: when, where, and which kind; a dot while it is new.
 private struct MinorAlertRow: View {
-    @ObservedObject var alert: Wellbeing.Alert
+    let alert: Wellbeing.Alert
     let new: Bool
 
     var body: some View {
@@ -339,7 +339,7 @@ private struct PasscodeChangePage: View {
         }
         .navigationTitle("修改密码")
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: again) { value in
+        .dshOnChangeValue(of: again) { value in
             guard value.count == 4, value == code else { return }
             Wellbeing.shared.changePasscode(code)
             Haptics.success()
@@ -382,7 +382,7 @@ struct PasscodeField: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { focused = true }
-        .onChange(of: code) { value in
+        .dshOnChangeValue(of: code) { value in
             let digits = String(value.filter(\.isNumber).prefix(4))
             if digits != value { code = digits }
             if digits.count == 4, putsAwayKeyboard { focused = false }

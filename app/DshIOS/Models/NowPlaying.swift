@@ -293,7 +293,7 @@ struct NowPlayingSheet: View {
             .closeButton(dismiss)
             .steadyBar()
             // Nothing left to show (the queue ran out, or closed): the page goes too.
-            .onChange(of: model.song == nil) { gone in if gone { dismiss() } }
+            .dshOnChangeValue(of: model.song == nil) { gone in if gone { dismiss() } }
             .onAppear { model.refresh() }
             .onGeometryChange(for: Bool.self) { $0.size.height < 560 } action: { small in
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { half = small }

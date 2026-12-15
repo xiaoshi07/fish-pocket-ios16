@@ -96,9 +96,9 @@ struct DrawerView: View {
             }
         }
         .task(id: search) { await searchRemote() }
-        .onChange(of: groupBy) { Haptics.select() }
-        .onChange(of: selection) { revealSelection() }
-        .onChange(of: selectionRowGroupId) { revealSelection() }
+        .dshOnChangeValue(of: groupBy) { _ in Haptics.select() }
+        .dshOnChangeValue(of: selection) { _ in revealSelection() }
+        .dshOnChangeValue(of: selectionRowGroupId) { _ in revealSelection() }
         .confirmationDialog("删除「\(removingWorkspace?.displayTitle ?? "")」？", isPresented: Binding(get: { removingWorkspace != nil }, set: { if !$0 { removingWorkspace = nil } }), titleVisibility: .visible) {
             Button("删除工作区", role: .destructive) {
                 if let workspace = removingWorkspace {
@@ -130,7 +130,7 @@ struct DrawerView: View {
             // row is there at all is the service's call (`loadAppOptions`).
             .task { await phoneControl.refresh() }
             .task { await app.fishPocket.loadAppOptions() }
-            .onChange(of: scenePhase) { phase in
+            .dshOnChangeValue(of: scenePhase) { phase in
                 if phase == .active {
                     Task { await phoneControl.refresh() }
                     Task { await app.fishPocket.loadAppOptions() }
@@ -138,7 +138,7 @@ struct DrawerView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
         }
-        .onChange(of: searchRequest) { openSearch() }
+        .dshOnChangeValue(of: searchRequest) { _ in openSearch() }
         .fullScreenCover(isPresented: $searchOpen, onDismiss: { search = "" }) { searchPage }
     }
 
@@ -172,7 +172,7 @@ struct DrawerView: View {
         .textInputAutocapitalization(.never)
         .autocorrectionDisabled()
         // ⌘F and the like.
-        .onChange(of: searchRequest) { searchActive = true }
+        .dshOnChangeValue(of: searchRequest) { _ in searchActive = true }
         .toolbar {
             ToolbarItem(placement: .navigationBarTrailing) { viewMenu(compact: true) }
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -248,7 +248,7 @@ struct DrawerView: View {
         .dshPresentationBackground(.clear)
         .onAppear { withAnimation(.easeOut(duration: 0.2)) { searchShown = true } }
         // The field's own ✕ (取消 before iOS 26) is the way out.
-        .onChange(of: searchActive) { if !searchActive { closeSearch() } }
+        .dshOnChangeValue(of: searchActive) { _ in if !searchActive { closeSearch() } }
     }
 
     private func openSearch() {
@@ -260,7 +260,9 @@ struct DrawerView: View {
     private func closeSearch() {
         guard searchOpen, searchShown else { return }
         searchActive = false
-        withAnimation(.easeIn(duration: 0.15)) { searchShown = false } completion: {
+        withAnimation(.easeIn(duration: 0.15)) { searchShown = false }
+        // iOS 16：没有 withAnimation 的 completion 参数，用 0.15s 后执行收尾代替。
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
             search = ""
             withoutAnimation { searchOpen = false }
         }

@@ -5,7 +5,7 @@ import SwiftUI
 struct ContentReportButton: View {
     @EnvironmentObject private var app: AppModel
     /// Asked for at the tap: a picture is loaded only when it is reported.
-    let subject: () async -> ContentReports.Subject?
+    let subject: ContentReports.Subject
 
     var body: some View {
         if ContentReports.shared.available {
@@ -51,7 +51,7 @@ enum ContentReportPresenter {
 
 struct ContentReportSheet: View {
     @EnvironmentObject private var app: AppModel
-    @ObservedObject var subject: ContentReports.Subject
+    let subject: () async -> ContentReports.Subject?
     let close: () -> Void
 
     @State private var category: ContentReports.Category?

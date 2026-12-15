@@ -8,7 +8,7 @@ struct VoiceMessageSections: View {
     @StateObject private var settings = VoiceMessageSettings.shared
     /// The rule as typed; saved after a pause and when leaving, not on every key. In the mainland
     /// edition a rule of the user's own is checked first (`NameCheck`), so it waits for 保存.
-    @StateObject private var draft = VoiceMessageSettings.shared.guidance
+    @State private var draft = VoiceMessageSettings.shared.guidance
     @State private var checking = false
     /// The service said the rule typed cannot be used.
     @State private var refused = false
@@ -50,7 +50,7 @@ struct VoiceMessageSections: View {
             }
         }
         .groupedRow()
-        .onChange(of: draft) { refused = false }
+        .dshOnChangeValue(of: draft) { _ in refused = false }
         .task(id: draft) {
             guard !Edition.isMainland else { return }
             try? await Task.sleep(for: .seconds(1))

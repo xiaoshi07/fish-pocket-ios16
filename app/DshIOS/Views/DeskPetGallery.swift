@@ -195,7 +195,7 @@ struct DeskPetPreview: View {
 }
 
 struct DeskPetImportPreview: View {
-    @ObservedObject var preview: DeskPetLibrary.ImportPreview
+    let preview: DeskPetLibrary.ImportPreview
     @EnvironmentObject private var app: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var activity = PetActivity.resting

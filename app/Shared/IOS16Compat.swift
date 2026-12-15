@@ -105,7 +105,7 @@ struct CUVSearchLabel: View {
     }
 }
 
-extension ContentUnavailableView {
+extension ContentUnavailableView where Label == CUVSearchLabel, Description == Text?, Actions == EmptyView {
     static func search(text: String? = nil) -> ContentUnavailableView<CUVSearchLabel, Text?, EmptyView> {
         ContentUnavailableView<CUVSearchLabel, Text?, EmptyView>(
             label: { CUVSearchLabel(text: text) },
@@ -204,11 +204,11 @@ private struct DshOnChangeModifier<V: Equatable>: ViewModifier {
                 if initial { action(value, value) }
                 previous = value
             }
-            .onChange(of: value) { newValue in
+            .onChange(of: value, perform: { newValue in
                 let old = previous ?? newValue
                 previous = newValue
                 action(old, newValue)
-            }
+            })
     }
 }
 
@@ -224,9 +224,9 @@ private struct DshOnChangeInitialModifier<V: Equatable>: ViewModifier {
                 appeared = true
                 action(value)
             }
-            .onChange(of: value) { newValue in
+            .onChange(of: value, perform: { newValue in
                 action(newValue)
-            }
+            })
     }
 }
 
@@ -349,5 +349,24 @@ func dshRequestEventWriteAccess() async -> Bool {
         EKEventStore().requestAccess(to: .event) { granted, _ in
             continuation.resume(returning: granted)
         }
+    }
+}
+
+
+// MARK: - onChange(of:) 单值兼容（iOS 16 旧 API perform: 形式）
+
+extension View {
+    /// 单参新值回调（对应 iOS 17 的 `onChange(of:) { newValue in }`，内部用 iOS 16 的 perform: 形式）。
+    func dshOnChangeValue<V: Equatable>(of value: V, _ action: @escaping (V) -> Void) -> some View {
+        modifier(DshOnChangeValueModifier(value: value, action: action))
+    }
+}
+
+private struct DshOnChangeValueModifier<V: Equatable>: ViewModifier {
+    let value: V
+    let action: (V) -> Void
+
+    func body(content: Content) -> some View {
+        content.onChange(of: value, perform: { newValue in action(newValue) })
     }
 }

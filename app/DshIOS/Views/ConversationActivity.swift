@@ -127,7 +127,7 @@ private struct JobsDot: View {
         }
         .frame(width: 12, height: 12)
         .onAppear { breathe() }
-        .onChange(of: running) { _ in breathe() }
+        .dshOnChangeValue(of: running) { _ in breathe() }
         .accessibilityHidden(true)
     }
 

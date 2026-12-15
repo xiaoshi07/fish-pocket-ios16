@@ -8,7 +8,7 @@ struct ShellNotices: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.noticesHosted) private var hosted
     /// The window's bottom docks: where the page in front has its composer.
-    @Environment(\.dshAppModel) private var docks: BottomDocks?
+    @Environment(\.dshBottomDocks) private var docks: BottomDocks?
     /// The banner waits a moment so a quick reconnect never flashes it.
     @State private var showOffline = false
     /// The engine is away for plugin changes (`RecoveryState.pluginRestart`), not lost: kept for

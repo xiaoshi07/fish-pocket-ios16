@@ -138,7 +138,7 @@ struct ExploreTabView: View {
             // The connector list, read ahead so 连接器 opens on the current one.
             .task { await ConnectorCatalog.shared.refresh() }
             .onAppear { watch = WatchPairing.current; miniApps.loadIfNeeded() }
-            .onChange(of: scenePhase) { phase in
+            .dshOnChangeValue(of: scenePhase) { phase in
                 guard phase == .active else { return }
                 watch = WatchPairing.current
                 Task { await phoneControl.refresh() }
@@ -147,7 +147,7 @@ struct ExploreTabView: View {
             }
         }
         .environment(\.systemLists, settingsLook)
-        .onChange(of: path.isEmpty) { root in if root { settingsLook = false } }
+        .dshOnChangeValue(of: path.isEmpty) { root in if root { settingsLook = false } }
         // Also as the tab first shows, asked for before it was made. A moment later: the stack was
         // just sent back to this page, and the look comes off as it gets there.
         .dshOnChangeInitial(of: settingsRequest) { asked in

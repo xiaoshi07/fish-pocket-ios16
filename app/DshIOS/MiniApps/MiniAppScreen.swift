@@ -158,7 +158,7 @@ struct MiniAppScreen: View {
                         .transition(.move(edge: .top).combined(with: .opacity))
                     }
                 }
-                .onChange(of: page.restricted) { tried in
+                .dshOnChangeValue(of: page.restricted) { tried in
                     if tried { withAnimation { noteClosed = false } }
                 }
                 // The app's icon until its page is in: the web view's own start is a blank screen.
@@ -241,13 +241,13 @@ struct MiniAppScreen: View {
             }
         }
         // The app's own question before it uses one of the phone's capabilities.
-        .cardSheet(item: Bindable(page).ask) { ask in
+        .cardSheet(item: dshBinding(page, \.ask)) { ask in
             MiniAppPermissionCard(ask: ask) { page.ask = nil }
         }
-        .musicSubscriptionOffer(isPresented: Bindable(page).musicOffer, options: MusicOffer.options) { error in
+        .musicSubscriptionOffer(isPresented: dshBinding(page, \.musicOffer), options: MusicOffer.options) { error in
             if let error { page.report(error.localizedDescription) }
         }
-        .onChange(of: page.musicOffer) { shown in
+        .dshOnChangeValue(of: page.musicOffer) { shown in
             if !shown { page.musicOfferDismissed() }
         }
         // Full screen it is hosted outside the app's ink: iOS 17 and 18 drew its bar in the system's blue.
@@ -548,7 +548,7 @@ private struct MiniAppWebView: UIViewRepresentable {
 
     func makeUIView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
-        configuration.websiteDataStore = WKWebsiteDataStore(forIdentifier: app.dataStoreId)
+        configuration.websiteDataStore = WKWebsiteDataStore.dshStore(forIdentifier: app.dataStoreId)
         configuration.setURLSchemeHandler(MiniAppServer(app: app), forURLScheme: MiniAppServer.scheme)
         configuration.userContentController.add(context.coordinator.messages, name: MiniAppServer.messageName)
         // The SDK's way in (`window.fishpocket`), and no position for frames inside the page: the

@@ -276,7 +276,7 @@ struct MainView: View {
             tabDrawer.open = { setDrawer(true) }
             MiniAppPresenter.model = app
         }
-        .onChange(of: tabDrawerOn) { on in if !on { drawerOpen = false } }
+        .dshOnChangeValue(of: tabDrawerOn) { on in if !on { drawerOpen = false } }
     }
 
     /// The width's own layout, with the way into the plugin store.
@@ -286,17 +286,17 @@ struct MainView: View {
         // Bots are doing would redraw this view, and with it the list and the conversation it builds.
         .background { HomeBadgeCounter(badges: $badges) }
         // The drawer and the Bot pages, which have no way to the store themselves.
-        .onChange(of: app.pluginStoreRequest) { token in
+        .dshOnChangeValue(of: app.pluginStoreRequest) { token in
             guard token != nil, scenePhase != .background else { return }
             app.pluginStoreRequest = nil
             openPlugins()
         }
-        .onChange(of: app.webRequest) { token in
+        .dshOnChangeValue(of: app.webRequest) { token in
             guard token != nil, scenePhase != .background else { return }
             app.webRequest = nil
             webOpen = true
         }
-        .onChange(of: app.botTeam.openRequest?.token) { token in
+        .dshOnChangeValue(of: app.botTeam.openRequest?.token) { token in
             guard token != nil, let request = app.botTeam.openRequest else { return }
             app.botTeam.openRequest = nil
             sheet = nil
@@ -312,14 +312,14 @@ struct MainView: View {
             if #available(iOS 18.0, *) { botPath = pages } else { Task { botPath = pages } }
             setDrawer(false)
         }
-        .onChange(of: app.remoteRequest) { token in
+        .dshOnChangeValue(of: app.remoteRequest) { token in
             guard token != nil, scenePhase != .background else { return }
             app.remoteRequest = nil
             setDrawer(false)
             sheet = .remote
         }
         // Asked for from the sidebar, a conversation or a page inside a sheet: that sheet goes first.
-        .onChange(of: app.remoteSessionRequest) { request in
+        .dshOnChangeValue(of: app.remoteSessionRequest) { request in
             guard let request, scenePhase != .background else { return }
             app.remoteSessionRequest = nil
             setDrawer(false)
@@ -332,38 +332,38 @@ struct MainView: View {
         }
         .sheet(item: $remoteTarget) { RemoteNewSessionSheet(target: $0).sheetNotices() }
         // Signed out of remote control (or the server ended it): its conversation has nothing to show.
-        .onChange(of: app.remote.signedIn) { signedIn in
+        .dshOnChangeValue(of: app.remote.signedIn) { signedIn in
             if !signedIn, RemoteStore.sessionId(of: selection) != nil { selection = nil }
         }
         // Its computer was taken off the account: the same.
-        .onChange(of: app.remote.departed) { gone in
+        .dshOnChangeValue(of: app.remote.departed) { gone in
             if let id = RemoteStore.sessionId(of: selection), gone.contains(id) { selection = nil }
         }
-        .onChange(of: app.modelSettingsRequest) { token in
+        .dshOnChangeValue(of: app.modelSettingsRequest) { token in
             guard token != nil, scenePhase != .background else { return }
             app.modelSettingsRequest = nil
             sheet = .modelSettings
         }
-        .onChange(of: app.connectorsRequest) { token in
+        .dshOnChangeValue(of: app.connectorsRequest) { token in
             guard token != nil, scenePhase != .background else { return }
             app.connectorsRequest = nil
             sheet = .connectors
         }
-        .onChange(of: app.phoneControlRequest) { token in
+        .dshOnChangeValue(of: app.phoneControlRequest) { token in
             guard token != nil, scenePhase != .background else { return }
             app.phoneControlRequest = nil
             sheet = .phoneControl
         }
         .fullScreenCover(isPresented: $webOpen) { WebFallbackView().guardianLocked("未成年人模式下，打开 DeepSeek 官方网页要监护人输入密码。") { webOpen = false } }
         // The Live Activity and the widgets; a cold launch keeps the link until this view is up.
-        .dshOnChangeInitial(of: link?.token) {
+        .dshOnChangeInitial(of: link?.token) { _ in
             guard let request = link else { return }
             link = nil
             Task { await follow(request.link, files: request.files) }
         }
-        .onChange(of: workspaceId) { WidgetSnapshotWriter.shared.refresh() }
+        .dshOnChangeValue(of: workspaceId) { _ in WidgetSnapshotWriter.shared.refresh() }
         .onAppear { settledWidth = sizeClass }
-        .onChange(of: sizeClass) { size in
+        .dshOnChangeValue(of: sizeClass) { size in
             if scenePhase == .active { settle(size) }
         }
         // On the tab bar the Bot pages are its Bot tab. A conversation left pushed under another
@@ -372,7 +372,7 @@ struct MainView: View {
         .dshOnChangeInitial(of: scenePhase) { phase in
             if phase == .active { Telemetry.view(tab.telemetryName) }
         }
-        .onChange(of: tab) { tab in
+        .dshOnChangeValue(of: tab) { tab in
             Telemetry.view(tab.telemetryName)
             // Somewhere else, from a row of the drawer or the tab bar: the drawer goes.
             setDrawer(false)
@@ -380,7 +380,7 @@ struct MainView: View {
             botOpen = tab == .bot
             app.currentSession = shownSession
         }
-        .onChange(of: botOpen) { open in
+        .dshOnChangeValue(of: botOpen) { open in
             if open { navigationMark += 1 }
             if open { tab = .bot }
         }
@@ -404,9 +404,9 @@ struct MainView: View {
         layout
         .inkTint()
         // A pinned Mini App opened from elsewhere: its tab, not a second copy full screen.
-        .onChange(of: pin.focus) { tab = .pinned }
+        .dshOnChangeValue(of: pin.focus) { _ in tab = .pinned }
         // Unpinned from its own tab: 探索, where Mini Apps are.
-        .onChange(of: pin.app == nil) { gone in if gone, tab == .pinned { tab = .explore } }
+        .dshOnChangeValue(of: pin.app == nil) { gone in if gone, tab == .pinned { tab = .explore } }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: {
             windowWidth = $0
             windowResized = .now
@@ -420,13 +420,13 @@ struct MainView: View {
         }
         // Again once the list is read: the workspaces can come first (`AppModel.sessionListRead`).
         .task(id: LaunchInputs(workspaces: app.workspaces.map(\.id), listRead: app.sessionListRead)) { launched() }
-        .onChange(of: place) { place in
+        .dshOnChangeValue(of: place) { place in
             if placeRestored, let place { UserDefaults.standard.set(place, forKey: Self.placeKey) }
         }
         // Which store this copy came from: only an App Store install is asked for a rating.
         .task { await AppDistribution.refresh() }
         // The drawer's Mini Apps row: a page of 探索.
-        .onChange(of: app.miniAppsRequest) { token in
+        .dshOnChangeValue(of: app.miniAppsRequest) { token in
             guard token != nil, scenePhase != .background else { return }
             app.miniAppsRequest = nil
             openMiniApps()
@@ -488,7 +488,7 @@ struct MainView: View {
             }
         }
         // Windows take turns: what is read is the one in front.
-        .onChange(of: scenePhase) { phase in
+        .dshOnChangeValue(of: scenePhase) { phase in
             if phase == .active {
                 // Folded or opened while away: that one counts.
                 settle(sizeClass)
@@ -503,18 +503,18 @@ struct MainView: View {
         // Reading aloud belongs to the conversation on screen: moving to another one stops it.
         .dshOnChangeInitial(of: onScreen) { session in ReadAloud.shared.scope = session }
         .dshOnChangeInitial(of: shownBotChat) { chat in app.botTeam.visibleChat = chat }
-        .onChange(of: selection) { id in
+        .dshOnChangeValue(of: selection) { id in
             navigationMark += 1
             app.currentSession = shownSession
             if id != nil { launchConversationOwed = false }
             showInTabs(id)
         }
         // An archived current session leaves the main view (here, the drawer, a follow push).
-        .onChange(of: app.archived) { archived in
+        .dshOnChangeValue(of: app.archived) { archived in
             if let selection, archived.contains(selection) { self.selection = nil }
         }
         // So does one deleted for good (删除会话 in its menus), its page gone with it.
-        .onChange(of: app.deleted) { deleted in
+        .dshOnChangeValue(of: app.deleted) { deleted in
             if let selection, deleted.contains(selection) { self.selection = nil }
             if let pushedSession, deleted.contains(pushedSession) { sessionsPath.removeAll() }
         }
@@ -526,7 +526,7 @@ struct MainView: View {
             if pushedSession == lost { pushedSession = made }
         }
         // `app.open(session:)`: toasts, the subagent catalog, schedules…
-        .onChange(of: app.openRequest?.token) { token in
+        .dshOnChangeValue(of: app.openRequest?.token) { token in
             guard token != nil, scenePhase != .background, let id = app.openRequest?.id else { return }
             app.openRequest = nil
             // Asked for over a sheet (a toast there): the sheet goes, or the session opens unseen behind it.
@@ -536,7 +536,7 @@ struct MainView: View {
             showInTabs(id)
             setDrawer(false)
         }
-        .onChange(of: app.newSessionRequest?.token) { token in
+        .dshOnChangeValue(of: app.newSessionRequest?.token) { token in
             guard token != nil, scenePhase != .background, let request = app.newSessionRequest else { return }
             app.newSessionRequest = nil
             sheet = nil
@@ -561,7 +561,7 @@ struct MainView: View {
                 await startConversation(in: target, mark: mark, agentPreset: request.agentPreset, draft: request.draft, prompt: request.prompt, carried: request.carried)
             }
         }
-        .onChange(of: app.credentialRequest?.token) { token in
+        .dshOnChangeValue(of: app.credentialRequest?.token) { token in
             guard token != nil, scenePhase != .background, let step = app.credentialRequest?.step else { return }
             app.credentialRequest = nil
             Task { await openCredentials(step) }
@@ -862,7 +862,7 @@ struct MainView: View {
             await Edition.settleImageDefault(app.settings)
             await Edition.settleImageWatermark(app.settings)
         }
-        .onChange(of: app.lastError) { error in if error != nil { Haptics.error() } }
+        .dshOnChangeValue(of: app.lastError) { error in if error != nil { Haptics.error() } }
         .alert("出错了", isPresented: Binding(get: { app.lastError != nil }, set: { if !$0 { app.lastError = nil } })) {
             Button("好", role: .cancel) {}
         } message: {
@@ -870,7 +870,7 @@ struct MainView: View {
         }
         .environment(\.openSession, OpenSessionAction(openSessionBox) { open(session: $0) })
         // This window's own: its pages' docks report here and its notices read here.
-        .environmentObject(docks)
+        .dshBottomDocksEnvironment(docks)
     }
 
     // MARK: Credentials
@@ -1231,7 +1231,7 @@ struct MainView: View {
         // gone until the next launch, and on iPhone Duo it came back put away.
         .environment(\.horizontalSizeClass, .regular)
         // As the sidebar's (`split`); also when the tab bar's sidebar folds off it.
-        .onChange(of: sessionsColumns) { listMoved($0, $1, $sessionsList, room: settledRooms.sessions) }
+        .dshOnChangeValue(of: sessionsColumns) { _ in listMoved($0, $1, $sessionsList, room: settledRooms.sessions) }
         // Only while this tab is in front: a conversation archived from another one does not pull it here.
         .task(id: selection == nil && !app.workspaces.isEmpty && tab == .sessions) {
             if selection == nil, !app.workspaces.isEmpty, tab == .sessions { newConversation(in: workspace, fillsSplit: true) }
@@ -1389,7 +1389,7 @@ struct MainView: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { rooms.bots.split = $0 }
         // As the 会话 tab's (`sessionsSplit`): not folded while the window is narrow out of sight.
         .environment(\.horizontalSizeClass, .regular)
-        .onChange(of: botColumns) { listMoved($0, $1, $botList, room: settledRooms.bots) }
+        .dshOnChangeValue(of: botColumns) { _ in listMoved($0, $1, $botList, room: settledRooms.bots) }
     }
 
     /// The Bot list, as the chats beside it reach it, those pushed over the picked one too.
@@ -2400,7 +2400,7 @@ private struct DrawerSlide<Page: View, Drawer: View>: View {
                 }
             }
         }
-        .onChange(of: on) { on in if !on { drag = 0 } }
+        .dshOnChangeValue(of: on) { on in if !on { drag = 0 } }
         // The first `prepare` a launch makes sets the system's selection feedback up, loading what it
         // needs then and there: tens of milliseconds on the main thread, which fell on the first
         // swipe's first frames (Instruments, on the phone). Made once launch has settled instead.

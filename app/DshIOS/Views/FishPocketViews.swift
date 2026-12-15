@@ -164,7 +164,7 @@ struct FishPocketPage: View {
         // The sign-in page, the account, and the page opened when the credits ran out (`topUp`),
         // each a page of its own in usage statistics: a sign-in that brings the account in counts both.
         statsBody.statsPage(account.signedIn ? (topUp ? "fishpocket-topup" : "fishpocket") : "fishpocket-signin")
-            .onChange(of: account.signedIn) { signedIn in
+            .dshOnChangeValue(of: account.signedIn) { signedIn in
                 if signedIn { Telemetry.view(topUp ? "fishpocket-topup" : "fishpocket") }
             }
     }
@@ -220,7 +220,7 @@ struct FishPocketPage: View {
         .navigationDestination(isPresented: $recordsOpen) { FishPocketRecordsPage() }
         .modifier(ManageSubscriptions(isPresented: $managingSubscription, group: account.plans.first?.product.subscription?.subscriptionGroupID))
         // Back from the App Store's page: the plan may have changed or been cancelled.
-        .onChange(of: managingSubscription) { open in
+        .dshOnChangeValue(of: managingSubscription) { open in
             account.toastHeld = open
             if !open { Task { await account.refresh() } }
         }
@@ -236,12 +236,12 @@ struct FishPocketPage: View {
         }
         .refreshable { await account.refresh() }
         .sheet(isPresented: $phoneSheet) { PhoneSignInSheet().dshAppEnvironment(app) }
-        .onChange(of: account.signInAgreed) { agreed in
+        .dshOnChangeValue(of: account.signInAgreed) { agreed in
             if agreed, failure == SignInConsent.missing { failure = nil }
         }
         .sheet(isPresented: $bindSheet) { PhoneBindingSheet().dshAppEnvironment(app).sheetNotices() }
         // Signed in here just now, in an app that asks for a number: the binding page comes next.
-        .onChange(of: account.signedIn) { signedIn in
+        .dshOnChangeValue(of: account.signedIn) { signedIn in
             if signedIn, account.phoneRequired { bindSheet = true }
         }
         .alert("退出登录", isPresented: $confirmingSignOut) {
@@ -890,8 +890,8 @@ struct PhoneSignInSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .closeButton(dismiss)
             .onAppear { focus = .phone }
-            .onChange(of: phone) { _ in if sentTo != nil, e164 != sentTo { sentTo = nil } }
-            .onChange(of: account.signInAgreed) { agreed in
+            .dshOnChangeValue(of: phone) { _ in if sentTo != nil, e164 != sentTo { sentTo = nil } }
+            .dshOnChangeValue(of: account.signInAgreed) { agreed in
                 if agreed, failure == SignInConsent.missing { failure = nil }
             }
         }
@@ -1094,7 +1094,7 @@ struct PhoneBindingSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .closeButton(dismiss)
             .onAppear { focus = .phone }
-            .onChange(of: phone) { _ in if sentTo != nil, e164 != sentTo { sentTo = nil } }
+            .dshOnChangeValue(of: phone) { _ in if sentTo != nil, e164 != sentTo { sentTo = nil } }
         }
         .presentationDetents([.large])
     }
@@ -1464,11 +1464,8 @@ private struct ManageSubscriptions: ViewModifier {
     let group: String?
 
     func body(content: Content) -> some View {
-        if let group {
-            content.manageSubscriptionsSheet(isPresented: $isPresented, subscriptionGroupID: group)
-        } else {
-            content.manageSubscriptionsSheet(isPresented: $isPresented)
-        }
+        // iOS 16：没有 subscriptionGroupID 版本，统一用系统订阅管理页（列出全部订阅）。
+        content.manageSubscriptionsSheet(isPresented: $isPresented)
     }
 }
 

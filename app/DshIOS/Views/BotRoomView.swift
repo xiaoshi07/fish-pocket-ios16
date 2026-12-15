@@ -198,7 +198,7 @@ struct BotRoomView: View {
                 RoomDetailView(roomId: roomId).environment(\.browserLinks, BrowserLinks(sessionId: room.sessionId, origin: app.client.origin, roomId: room.id))
                     .sheetNotices()
             }
-            .onChange(of: team.scheduleRequest) { request in
+            .dshOnChangeValue(of: team.scheduleRequest) { request in
                 guard request == .room(roomId) else { return }
                 team.scheduleRequest = nil
                 Task { try? await Task.sleep(for: .milliseconds(350)); detailOpen = true }
@@ -366,7 +366,7 @@ private struct OpenOtherSession: ViewModifier {
     let sessionId: String
 
     func body(content: Content) -> some View {
-        content.onChange(of: selection) { id in
+        content.dshOnChangeValue(of: selection) { id in
             guard let id, id != sessionId else { return }
             selection = nil
             app.open(session: id)

@@ -38,7 +38,7 @@ struct VoiceCallSettingsPage: View {
         .ownServiceGate(speech.route == .ownKey)
         .navigationTitle("语音通话")
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: voice) { CallVoice.chosen = voice }
+        .dshOnChangeValue(of: voice) { _ in CallVoice.chosen = voice }
         .onDisappear { preview.stop() }
     }
 
@@ -56,7 +56,7 @@ struct VoiceCallSettingsPage: View {
 struct CallVoiceLink<Footer: View>: View {
     @Binding var voice: CallVoice
     /// What the sample line says it is for.
-    @ObservedObject var purpose: VoicePreview.Purpose = .call
+    var purpose: VoicePreview.Purpose = .call
     @ViewBuilder let footer: () -> Footer
 
     var body: some View {
@@ -71,7 +71,7 @@ struct CallVoiceLink<Footer: View>: View {
 /// Every voice, each one heard before picking it: the presets, then the ones the user added.
 struct CallVoiceListPage<Footer: View>: View {
     @Binding var voice: CallVoice
-    @ObservedObject var purpose: VoicePreview.Purpose
+    let purpose: VoicePreview.Purpose
     @ViewBuilder let footer: () -> Footer
     @StateObject private var preview = VoicePreview.shared
     @StateObject private var custom = CustomVoices.shared
@@ -97,14 +97,14 @@ struct CallVoiceListPage<Footer: View>: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: speech.credential) { await speech.refreshSynthesis3() }
         // An added voice renamed or removed: the one picked follows, or goes back to the first.
-        .onChange(of: custom.voices) { voice = CallVoice.all.first { $0.id == voice.id } ?? CallVoice.presets[0] }
+        .dshOnChangeValue(of: custom.voices) { _ in voice = CallVoice.all.first { $0.id == voice.id } ?? CallVoice.presets[0] }
         .onDisappear { preview.stop() }
     }
 }
 
 private struct TTS3VoiceSection: View {
     let selected: String?
-    @ObservedObject var purpose: VoicePreview.Purpose = .call
+    var purpose: VoicePreview.Purpose = .call
     let select: (CallVoice) -> Void
     @StateObject private var speech = VolcSpeech.shared
 
@@ -134,7 +134,7 @@ struct CallVoiceRow: View {
     let voice: CallVoice
     let selected: Bool
     /// What the sample line says it is for.
-    @ObservedObject var purpose: VoicePreview.Purpose = .call
+    var purpose: VoicePreview.Purpose = .call
     let select: () -> Void
     @StateObject private var speech = VolcSpeech.shared
     @StateObject private var preview = VoicePreview.shared
@@ -284,7 +284,7 @@ struct VoicePickerPage: View {
         .navigationBarTitleDisplayMode(.inline)
         // One voice heard at a time.
         .task(id: speech.credential) { await speech.refreshSynthesis3() }
-        .onChange(of: preview.loading) { voice in
+        .dshOnChangeValue(of: preview.loading) { voice in
             if voice != nil, trying != nil { reading.stop(); trying = nil }
         }
         .onDisappear {

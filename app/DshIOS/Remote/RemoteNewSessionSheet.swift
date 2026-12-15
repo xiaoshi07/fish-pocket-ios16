@@ -160,7 +160,7 @@ struct RemoteNewSessionSheet: View {
         .inkTint()
         .interactiveDismissDisabled(creating)
         .onAppear(perform: seed)
-        .onChange(of: deviceId) { deviceChanged() }
+        .dshOnChangeValue(of: deviceId) { _ in deviceChanged() }
         .task(id: deviceId) { if !deviceId.isEmpty { await remote.loadAgents(on: deviceId); pickAgent() } }
         .task(id: "\(deviceId)/\(agentId)") { await prepare() }
     }
@@ -289,7 +289,7 @@ private struct RowsAboveMessage: ViewModifier {
                 show()
             }
         } else {
-            content.onChange(of: rows) { show() }
+            content.dshOnChangeValue(of: rows) { _ in show() }
         }
     }
 }

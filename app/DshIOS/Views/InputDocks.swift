@@ -44,7 +44,7 @@ struct ComposerStatusBar: View {
         }) {
             ComposerStatusSheet(model: model, waiting: waiting, reveal: reveal)
         }
-        .onChange(of: interactionArrived) { arrived in
+        .dshOnChangeValue(of: interactionArrived) { arrived in
             if arrived { showSheet = false }
         }
     }
@@ -225,7 +225,7 @@ struct ComposerStatusSheet: View {
             .closeButton(dismiss)
             // The last section leaving (the tasks cleared, the goal done) leaves nothing to
             // show: close rather than stand there empty.
-            .onChange(of: hasContent) { has in
+            .dshOnChangeValue(of: hasContent) { has in
                 if !has { dismiss() }
             }
         }

@@ -323,7 +323,7 @@ private struct MiniAppRequestBar: View {
         // The ideas scroll past the bar's padding to the screen's edge, not into the safe area
         // beside it. Cut at the sides only.
         .mask { Rectangle().padding(.vertical, -200) }
-        .onChange(of: typing) { now in
+        .dshOnChangeValue(of: typing) { now in
             if now && text.isEmpty { text = Self.opening } else if !now && text == Self.opening { text = "" }
         }
     }

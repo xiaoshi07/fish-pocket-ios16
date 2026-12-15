@@ -77,7 +77,7 @@ struct ModelSearchList: View {
         .navigationTitle(isDefault ? String(localized: "新会话的默认模型") : String(localized: "选择模型"))
         .navigationBarTitleDisplayMode(.inline)
         // Signing in from the page pushed here comes back to the new list.
-        .onChange(of: app.modelCatalogRevision) {
+        .dshOnChangeValue(of: app.modelCatalogRevision) { _ in
             Task { await context.loadCatalog(app: app) }
         }
         // What Fish Pocket's models cost, under their names.

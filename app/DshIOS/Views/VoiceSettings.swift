@@ -49,7 +49,7 @@ struct VoiceInputSettingsPage: View {
                 }
             }
             .groupedRow()
-            .onChange(of: preferences.source) { status = nil }
+            .dshOnChangeValue(of: preferences.source) { _ in status = nil }
 
             if preferences.source == .deepseek {
                 Section {
@@ -246,7 +246,7 @@ struct VolcKeySection: View {
             case .ownKey: ownKey
             }
         }
-        .onChange(of: speech.route) { status = nil }
+        .dshOnChangeValue(of: speech.route) { _ in status = nil }
 
         Section {
             Button {
@@ -385,7 +385,7 @@ struct VolcKeySection: View {
             }
         }
         .groupedRow()
-        .onChange(of: speech.resource) { status = nil }
+        .dshOnChangeValue(of: speech.resource) { _ in status = nil }
     }
 
     /// The voices list has TTS 3.0 voices too; the default is a 2.0 one, so this is only for those.
@@ -544,12 +544,12 @@ struct ReadAloudSettingsPage: View {
         .ownServiceGate(onOwnKey)
         .navigationTitle("朗读和语音消息")
         .navigationBarTitleDisplayMode(.inline)
-        .onChange(of: preferences.readingVoice) { ReadAloud.shared.stop() }
-        .onChange(of: preferences.readingSource) {
+        .dshOnChangeValue(of: preferences.readingVoice) { _ in ReadAloud.shared.stop() }
+        .dshOnChangeValue(of: preferences.readingSource) { _ in
             ReadAloud.shared.stop()
             preview.stop()
         }
-        .onChange(of: callVoice) { CallVoice.chosen = callVoice }
+        .dshOnChangeValue(of: callVoice) { _ in CallVoice.chosen = callVoice }
         .onDisappear {
             ReadAloud.shared.stop()
             preview.stop()

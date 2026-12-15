@@ -63,7 +63,7 @@ final class LiveActivityController {
             // Left over from a previous launch: nothing updates them any more.
             cleaned = true
             for stale in Activity<DshActivityAttributes>.activities {
-                Task { await stale.end(nil, dismissalPolicy: .immediate) }
+                Task { await dshActivityEndDismiss(stale, dismissalPolicy: .immediate) }
             }
         }
         observe()

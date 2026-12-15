@@ -162,12 +162,15 @@ private struct AnimatedImageView: UIViewRepresentable {
 
         private static var plays: Bool {
             if #available(iOS 18, *) { return AccessibilitySettings.animatedImagesEnabled }
-            return AXAnimatedImagesEnabled()
+            if #available(iOS 17.0, *) { return AXAnimatedImagesEnabled() }
+            // iOS 16：没有该辅助功能查询，按系统默认（播放）处理。
+            return true
         }
 
         private static var settingChanged: Notification.Name {
             if #available(iOS 18, *) { return AccessibilitySettings.animatedImagesEnabledDidChangeNotification }
-            return .AXAnimatedImagesEnabledDidChange
+            if #available(iOS 17.0, *) { return .AXAnimatedImagesEnabledDidChange }
+            return Notification.Name("AXAnimatedImagesEnabledDidChange")
         }
     }
 }
