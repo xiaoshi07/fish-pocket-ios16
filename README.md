@@ -1,9 +1,10 @@
-<p align="center">
-  <img src="docs/assets/mascot.png" width="220" alt="Fish Pocket 吉祥物：眨眼笑的鲸鱼娘大肥鱼">
-</p>
+> **Pocket16 — 非官方 iOS 16.1 改造版**
+>
+> 本项目基于 [Fish Pocket](https://github.com/imsai-sh/fish-pocket)（作者 sai，MIT 许可）改造，面向 **iOS 16.1+** 与 **TrollStore（巨魔）** 安装。已更换名称为 **Pocket16** 并使用自绘图标，与 Fish Pocket、DeepSeek 均无隶属、合作、授权或背书关系。上游仓库：<https://github.com/imsai-sh/fish-pocket> ；本改造说明见 [IOS16_ADAPTATION.md](IOS16_ADAPTATION.md)。上游 `docs/` 演示视频与图片素材未随本改造仓库分发，仅保留构建所需代码与说明。应用内部分界面文案沿用上游字样以保留来源说明。
+>
+> Based on [Fish Pocket](https://github.com/imsai-sh/fish-pocket) under MIT (plus its additional terms). Unofficial iOS 16.1 adaptation for TrollStore, renamed to Pocket16 with a new icon. Not affiliated with Fish Pocket or DeepSeek.
 
-<h3 align="center">Fish Pocket</h3>
-
+<h3 align="center">Pocket16</h3>
 <h1 align="center">在 iPhone 和 iPad 上本机运行 DSH（DeepSeek Harness），界面完全原生</h1>
 
 <p align="center">

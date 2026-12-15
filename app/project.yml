@@ -48,7 +48,7 @@ settings:
     # The name under the icon (also the share sheet's, the widgets' and the watch app's), and the main
     # icon set (the watch app has one of the same name). The international app's are its own, so the
     # two can be told apart on one home screen; docs/design/brand/make-icons.py draws AppIconGlobal.
-    DSH_DISPLAY_NAME: Fish Pocket 16
+    DSH_DISPLAY_NAME: Pocket16
     DSH_APP_ICON: AppIcon
     # The launch screen's mark, which the engine start-up screen keeps in place (AppStoreApp.launchMark):
     # the main icon with rounded corners, drawn for each edition by the same script.
@@ -90,7 +90,7 @@ settingGroups:
     DSH_BUNDLE_ID: com.wsw.fishpocket.global
     DSH_APP_STORE_ID: "6841116721"
     DSH_EDITION: global
-    DSH_DISPLAY_NAME: Fish Pocket Global
+    DSH_DISPLAY_NAME: Pocket16 Global
     DSH_APP_ICON: AppIconGlobal
     DSH_LAUNCH_MARK: LaunchMarkGlobal
     DSH_APP_GROUP: group.com.wsw.fishpocket.global
