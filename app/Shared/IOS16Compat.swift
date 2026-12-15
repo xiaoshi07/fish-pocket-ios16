@@ -168,7 +168,7 @@ struct OptionalObservedObject<Object: ObservableObject>: DynamicProperty {
 /// 父模型的 objectWillChange，让只观察父模型的视图也能随子模型刷新。
 func dshForwardChildChanges<Parent: ObservableObject, Child: ObservableObject>(
     from child: Child, to parent: Parent, storage: inout [AnyCancellable]
-) {
+) where Parent.ObjectWillChangePublisher == ObservableObjectPublisher {
     child.objectWillChange.sink { [weak parent] _ in
         parent?.objectWillChange.send()
     }.store(in: &storage)
