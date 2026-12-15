@@ -4,15 +4,11 @@ import SwiftUI
 /// `CGPath` 的布尔运算（iOS 16.0+）做同样的事。
 extension Path {
     func dshUnion(_ other: Path) -> Path {
-        var result = self
-        result.cgPath = cgPath.union(other.cgPath, using: .winding)
-        return result
+        Path(cgPath.union(other.cgPath, using: .winding))
     }
 
     func dshSubtracting(_ other: Path) -> Path {
-        var result = self
-        result.cgPath = cgPath.subtracting(other.cgPath, using: .winding)
-        return result
+        Path(cgPath.subtracting(other.cgPath, using: .winding))
     }
 }
 

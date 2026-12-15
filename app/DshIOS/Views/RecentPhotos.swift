@@ -60,14 +60,13 @@ struct RecentPhotos: View {
         Color.clear
             .frame(height: Self.height)
             .overlay(alignment: .bottom) {
-                PhotosPicker(selection: $picked, selectionBehavior: .continuousAndOrdered,
+                PhotosPicker(selection: $picked, selectionBehavior: .ordered,
                              matching: .any(of: [.images, .videos]), preferredItemEncoding: .current,
                              photoLibrary: .shared()) {
                     EmptyView()
                 }
-                .photosPickerStyle(.compact)
-                .photosPickerAccessoryVisibility(.hidden, edges: .all)
-                .photosPickerDisabledCapabilities([.search, .collectionNavigation, .stagingArea, .selectionActions])
+                // iOS 16：photosPickerStyle / accessoryVisibility / disabledCapabilities 是 iOS 17 API，
+                // 这里用系统默认相册选择器样式（iOS 17+ 也统一为默认，视觉略有差异）。
                 .frame(height: Self.height + Self.topGap)
                 // White numbers on the dark ink in both looks: by the tint on iOS 18, by the look
                 // from 26. iOS 17 numbers on its own blue, whatever the tint.

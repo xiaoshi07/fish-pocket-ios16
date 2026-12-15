@@ -40,7 +40,7 @@ struct DshIOSApp: App {
                 .onAppear { if !PrivacyConsent.shared.needed { engine.start() } }
         }
         .commands { ShellCommands() }
-        .dshOnChangeValue(of: scenePhase) { phase in
+        .onChange(of: scenePhase, perform: { phase in
             // Shared from another app, but the link did not bring the app up: it is taken now.
             if phase == .active, let id = ShareInbox.waiting().first {
                 LinkInbox.shared.request = LinkRequest(link: .share(id))
@@ -51,7 +51,7 @@ struct DshIOSApp: App {
             PhoneRecorder.shared.scenePhaseChanged(to: phase)
             Wellbeing.shared.scene(active: phase == .active)
             Telemetry.shared.scene(phase)
-        }
+        })
     }
 }
 
