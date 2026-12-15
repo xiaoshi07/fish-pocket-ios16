@@ -1,0 +1,720 @@
+{
+  "sourceLanguage" : "zh-Hans",
+  "strings" : {
+    "NSCalendarsFullAccessUsageDescription" : {
+      "comment" : "Privacy - Calendars Full Access Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets the agent look at and arrange your schedule when you ask it to, and lets Mini Apps you allow read your events. Events the agent reads are sent with the conversation to the model provider you chose."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让智能体按你的要求查看和安排日程，你允许过的 Mini App 也可以读取日程。智能体读到的日程内容会随对话发送给你选择的模型服务商。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 AI 代理依你的要求查看和安排行程，你允許過的 Mini App 也可以讀取行程。AI 代理讀到的行程內容會隨對話傳送給你選擇的模型服務供應商。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que el agente consulte y organice tu agenda cuando se lo pidas, y que las miniapps que permitas lean tus eventos. Los eventos que lee el agente se envían con la conversación al proveedor de modelos que hayas elegido."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストに応じて、エージェントがカレンダーを確認したり予定を入れたりします。許可したミニアプリも予定を読み取れます。エージェントが読み取った予定の内容は、会話と一緒に選択したモデルプロバイダへ送信されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청하면 에이전트가 일정을 확인하고 정리하며, 허용한 미니 앱도 일정을 읽을 수 있어요. 에이전트가 읽은 일정 내용은 대화와 함께 선택한 모델 제공업체로 전송돼요."
+          }
+        }
+      }
+    },
+    "NSRemindersFullAccessUsageDescription" : {
+      "comment" : "Privacy - Reminders Full Access Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets the agent look at and create reminders when you ask it to. To answer your questions, the reminders involved are sent with the conversation to the model provider you chose."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让智能体按你的要求查看和创建提醒。为回答你的问题，相关提醒内容会随对话发送给你选择的模型服务商。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 AI 代理依你的要求查看和建立提醒事項。為回答你的問題，相關提醒事項內容會隨對話傳送給你選擇的模型服務供應商。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que el agente consulte y cree recordatorios cuando se lo pidas. Para responder a tus preguntas, los recordatorios implicados se envían con la conversación al proveedor de modelos que hayas elegido."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストに応じて、エージェントがリマインダーを確認したり作成したりします。質問に答えるため、関係するリマインダーの内容は会話と一緒に、選択したモデルプロバイダへ送信されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청하면 에이전트가 미리 알림을 확인하고 만들어요. 질문에 답하기 위해 관련 미리 알림 내용이 대화와 함께 선택한 모델 제공업체로 전송돼요."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "comment" : "Privacy - Camera Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Photos you take are sent to the agent as attachments, and the camera scans the sign-in QR code on your computer. Mini Apps can use it to scan codes, and Mini Apps you allow can show the camera's picture in their page."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍照后作为附件发给智能体，或扫描电脑上的登录二维码。Mini App 也能用它扫码；你允许过的 Mini App 还能在页面里显示相机画面。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拍照後作為附件傳給 AI 代理，或掃描電腦上的登入 QR Code。Mini App 也能用它掃描條碼；你允許過的 Mini App 還能在頁面裡顯示相機畫面。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las fotos que tomes se envían al agente como archivos adjuntos, y la cámara escanea el código QR de inicio de sesión de tu ordenador. Las miniapps pueden usarla para escanear códigos, y las que permitas pueden mostrar la imagen de la cámara en su página."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撮影した写真を添付ファイルとしてエージェントに送ったり、パソコンに表示されたサインイン用QRコードを読み取ったりします。ミニアプリもコードの読み取りに使えます。許可したミニアプリは、ページ内にカメラの映像を表示することもできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "촬영한 사진을 첨부 파일로 에이전트에게 보내거나, 컴퓨터에 표시된 로그인 QR 코드를 스캔해요. 미니 앱도 코드를 스캔할 때 사용할 수 있고, 허용한 미니 앱은 페이지에 카메라 화면을 보여 줄 수도 있어요."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location When In Use Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets the agent read your position once, when you ask where you are or what is nearby, and lets Mini Apps you allow read it once when they need it. Read only when it is used, never tracked continuously. A position the agent reads is sent with the conversation to the model provider you chose."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让智能体在你问「我在哪」「附近有什么」时读取一次当前位置，你允许过的 Mini App 也可以在用到时读取一次。只在用到时读，不会持续记录。智能体读到的位置会随对话发送给你选择的模型服务商。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 AI 代理在你問「我在哪」「附近有什麼」時讀取一次目前位置，你允許過的 Mini App 也可以在用到時讀取一次。只在用到時讀取，不會持續記錄。AI 代理讀到的位置會隨對話傳送給你選擇的模型服務供應商。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que el agente lea tu posición una sola vez, cuando preguntas dónde estás o qué hay cerca, y que las miniapps que permitas la lean una vez cuando la necesiten. Se lee solo cuando se usa, nunca se registra de forma continua. La posición que lee el agente se envía con la conversación al proveedor de modelos que hayas elegido."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「今どこにいる？」「近くに何がある？」と尋ねたときに、エージェントが現在地を1回だけ読み取ります。許可したミニアプリも、必要なときに1回だけ読み取れます。使うときだけ読み取り、継続して記録することはありません。エージェントが読み取った位置情報は、会話と一緒に選択したモデルプロバイダへ送信されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "\"지금 어디야?\", \"근처에 뭐가 있어?\"라고 물을 때 에이전트가 현재 위치를 한 번 읽고, 허용한 미니 앱도 필요할 때 한 번 읽을 수 있어요. 필요할 때만 읽고 계속 기록하지 않아요. 에이전트가 읽은 위치는 대화와 함께 선택한 모델 제공업체로 전송돼요."
+          }
+        }
+      }
+    },
+    "NSHealthShareUsageDescription" : {
+      "comment" : "Privacy - Health Share Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets the agent read your health data when you ask about it — steps, sleep, heart rate and so on. To answer your questions, the values it reads are sent with the conversation to the model provider you chose. The app never writes or changes any health data."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让智能体在你问起时读取你的健康数据，比如步数、睡眠、心率。为回答你的问题，读到的数值会随对话发送给你选择的模型服务商。App 不会写入或修改任何健康数据。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 AI 代理在你問起時讀取你的健康資料，例如步數、睡眠、心率。為回答你的問題，讀到的數值會隨對話傳送給你選擇的模型服務供應商。App 不會寫入或修改任何健康資料。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que el agente lea tus datos de salud cuando preguntas por ellos: pasos, sueño, frecuencia cardíaca, etc. Para responder a tus preguntas, los valores leídos se envían con la conversación al proveedor de modelos que hayas elegido. La app nunca escribe ni modifica ningún dato de salud."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尋ねたときに、エージェントが歩数、睡眠、心拍数などのヘルスケアデータを読み取ります。質問に答えるため、読み取った値は会話と一緒に、選択したモデルプロバイダへ送信されます。App がヘルスケアデータを書き込んだり変更したりすることはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물어볼 때 에이전트가 걸음 수, 수면, 심박수 같은 건강 데이터를 읽어요. 질문에 답하기 위해 읽은 값이 대화와 함께 선택한 모델 제공업체로 전송돼요. 앱은 건강 데이터를 기록하거나 변경하지 않아요."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "comment" : "Privacy - Health Update Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This version never writes or changes any Health data."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个版本不会向「健康」写入或修改任何数据。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這個版本不會向「健康」寫入或修改任何資料。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta versión nunca escribe ni modifica datos de Salud."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このバージョンは「ヘルスケア」にデータを書き込んだり変更したりしません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 버전은 건강 앱에 데이터를 기록하거나 변경하지 않아요."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Privacy - Microphone Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Records while you hold the input bar to speak, to turn your speech into text. The recording goes straight to the Volcengine recognition service you set up under Voice input, and the app does not keep it; once you let go, the recognized text is sent with the conversation to the model provider you chose. Mini Apps you allow can also use the microphone in their pages."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住输入栏说话时录音，把语音转成文字。录音直接发送给你在「语音输入」里设置的火山引擎识别服务，App 不保存录音；松手后识别出的文字会随对话发送给你选择的模型服务商。你允许过的 Mini App 也能在页面里使用麦克风。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住輸入列說話時錄音，把語音轉成文字。錄音直接傳送給你在「語音輸入」裡設定的火山引擎辨識服務，App 不保存錄音；放開後辨識出的文字會隨對話傳送給你選擇的模型服務供應商。你允許過的 Mini App 也能在頁面裡使用麥克風。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Graba mientras mantienes pulsada la barra de entrada para hablar, para convertir tu voz en texto. La grabación se envía directamente al servicio de reconocimiento de Volcengine que configuraste en Entrada de voz y la app no la guarda; al soltar, el texto reconocido se envía con la conversación al proveedor de modelos que hayas elegido. Las miniapps que permitas también pueden usar el micrófono en sus páginas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力欄を押したまま話している間だけ録音し、音声をテキストに変換します。録音は「音声入力」で設定した Volcengine の音声認識サービスへ直接送信され、App には保存されません。指を離すと、認識されたテキストが会話と一緒に、選択したモデルプロバイダへ送信されます。許可したミニアプリも、ページ内でマイクを使えます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "입력란을 누른 채 말하는 동안 녹음해 음성을 텍스트로 바꿔요. 녹음은 ‘음성 입력’에서 설정한 Volcengine 인식 서비스로 바로 전송되며, 앱은 녹음을 저장하지 않아요. 손을 떼면 인식된 텍스트가 대화와 함께 선택한 모델 제공업체로 전송돼요. 허용한 미니 앱도 페이지에서 마이크를 사용할 수 있어요."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "comment" : "Privacy - Speech Recognition Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets the agent read out what is said in a recording when you ask it to. Recognition stays on the phone by default and the recording does not leave it; only when server recognition is asked for explicitly is the recording sent to Apple's servers. To answer your questions, the transcript is sent with the conversation to the model provider you chose. This capability does not record and does not use the microphone."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让智能体在你要求时读出录音文件里说了什么。默认只在本机识别，录音不离开手机；只有在明确指定云端识别时，录音才会发送给 Apple 的服务器。为回答你的问题，转写出的文字会随对话发送给你选择的模型服务商。这项能力不录音，也不使用麦克风。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 AI 代理在你要求時讀出錄音檔裡說了什麼。預設只在本機辨識，錄音不離開手機；只有在明確指定雲端辨識時，錄音才會傳送給 Apple 的伺服器。為回答你的問題，轉錄出的文字會隨對話傳送給你選擇的模型服務供應商。這項能力不錄音，也不使用麥克風。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que el agente lea lo que se dice en una grabación cuando se lo pides. El reconocimiento se hace en el teléfono por omisión y la grabación no sale de él; solo si se pide explícitamente el reconocimiento en servidor se envía la grabación a los servidores de Apple. Para responder a tus preguntas, la transcripción se envía con la conversación al proveedor de modelos que hayas elegido. Esta función no graba ni usa el micrófono."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストに応じて、エージェントが録音ファイルの内容を文字に起こします。認識は標準でこのデバイス上で行い、録音がデバイスの外に出ることはありません。クラウドでの認識を明示的に指定した場合のみ、録音が Apple のサーバへ送信されます。質問に答えるため、書き起こしたテキストは会話と一緒に、選択したモデルプロバイダへ送信されます。この機能は録音せず、マイクも使用しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청하면 에이전트가 녹음 파일의 내용을 받아 적어요. 기본적으로 기기에서만 인식하며 녹음은 기기 밖으로 나가지 않아요. 서버 인식을 명시적으로 지정한 경우에만 녹음이 Apple 서버로 전송돼요. 질문에 답하기 위해 받아 적은 텍스트가 대화와 함께 선택한 모델 제공업체로 전송돼요. 이 기능은 녹음하지 않으며 마이크도 사용하지 않아요."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "comment" : "Privacy - Face ID Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you forget the guardian passcode for minor mode, Face ID confirms it's you before you set a new one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si olvidas el código del tutor del modo para menores, Face ID confirma que eres tú antes de poner uno nuevo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未成年モードの保護者パスコードを忘れたときに、Face ID で本人であることを確認してから新しいパスコードを設定します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미성년자 모드의 보호자 암호를 잊었을 때 Face ID로 본인인지 확인한 뒤 새 암호를 설정해요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忘记未成年人模式的监护人密码时，用面容 ID 确认是你本人，再设置新的密码。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "忘記未成年人模式的監護人密碼時，用 Face ID 確認是你本人，再設定新的密碼。"
+          }
+        }
+      }
+    },
+    "NSHomeKitUsageDescription" : {
+      "comment" : "Privacy - HomeKit Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets the agent look at the accessories in your home and their state when you ask, and change them or run scenes the way you set under Device capabilities. To answer your questions, accessory names and states are sent with the conversation to the model provider you chose."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让智能体按你的要求查看家里的配件和它们的状态，并按你设的写入方式改状态或执行场景。为回答你的问题，配件名称和状态会随对话发送给你选择的模型服务商。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 AI 代理依你的要求查看家裡的配件和它們的狀態，並依你設的寫入方式變更狀態或執行場景。為回答你的問題，配件名稱和狀態會隨對話傳送給你選擇的模型服務供應商。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que el agente vea los accesorios de tu casa y su estado cuando lo pides, y que los cambie o ejecute escenas según lo que configures en Funciones del dispositivo. Para responder a tus preguntas, los nombres y estados de los accesorios se envían con la conversación al proveedor de modelos que hayas elegido."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストに応じて、エージェントが家のアクセサリとその状態を確認し、「デバイス機能」で設定した書き込み方法に従って状態を変更したりシーンを実行したりします。質問に答えるため、アクセサリの名前と状態は会話と一緒に、選択したモデルプロバイダへ送信されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청하면 에이전트가 집의 액세서리와 상태를 확인하고, '기기 기능'에서 설정한 쓰기 방식에 따라 상태를 바꾸거나 장면을 실행해요. 질문에 답하기 위해 액세서리 이름과 상태가 대화와 함께 선택한 모델 제공업체로 전송돼요."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "comment" : "Privacy - Photo Library Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets the agent see what is in your photo library when you ask, export photos for on-device recognition, and organize your library the way you set under Device capabilities. To answer your questions, the information involved is sent with the conversation to the model provider you chose. iOS asks you again before any photo is deleted."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让智能体在你问起时查看相册里有哪些照片、导出照片给本机识别，并按你在「本机能力」里设的写入方式帮你整理相册。为回答你的问题，相关信息会随对话发送给你选择的模型服务商。删除照片前 iOS 会再问你一次。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 AI 代理在你問起時查看相簿裡有哪些照片、匯出照片給本機辨識，並依你在「本機能力」裡設的寫入方式幫你整理相簿。為回答你的問題，相關資訊會隨對話傳送給你選擇的模型服務供應商。刪除照片前 iOS 會再問你一次。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que el agente vea qué hay en tu fototeca cuando preguntas, exporte fotos para que el teléfono las analice en el propio dispositivo y organice tu fototeca según cómo configures la escritura en Funciones del dispositivo. Para responder a tus preguntas, la información implicada se envía con la conversación al proveedor de modelos que hayas elegido. iOS te pregunta de nuevo antes de eliminar cualquier foto."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尋ねたときに、エージェントが写真ライブラリの内容を確認し、写真を書き出してこのデバイス上で認識し、「デバイス機能」で設定した書き込み方法に従ってライブラリを整理します。質問に答えるため、関係する情報は会話と一緒に、選択したモデルプロバイダへ送信されます。写真を削除する前に iOS がもう一度確認します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "물어볼 때 에이전트가 사진 보관함에 어떤 사진이 있는지 확인하고, 사진을 내보내 기기에서 인식하며, '기기 기능'에서 설정한 쓰기 방식에 따라 보관함을 정리해요. 질문에 답하기 위해 관련 정보가 대화와 함께 선택한 모델 제공업체로 전송돼요. 사진을 삭제하기 전에 iOS가 한 번 더 확인해요."
+          }
+        }
+      }
+    },
+    "NSAlarmKitUsageDescription" : {
+      "comment" : "Privacy - AlarmKit Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets the agent set a real alarm when you ask for one. An alarm rings through silent mode and Focus, and keeps ringing until you stop it."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让智能体按你的要求设真正的闹钟。闹钟会穿透静音和专注模式，响到你关掉为止。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 AI 代理依你的要求設定真正的鬧鐘。鬧鐘會穿透靜音和專注模式，響到你關掉為止。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que el agente ponga una alarma real cuando se la pides. La alarma suena aunque el teléfono esté en silencio o en modo Concentración, y sigue sonando hasta que la apagues."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストに応じて、エージェントが本物のアラームを設定します。アラームは消音モードや集中モード中でも鳴り、止めるまで鳴り続けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청하면 에이전트가 실제 알람을 설정해요. 알람은 무음 모드와 집중 모드에서도 울리며, 끌 때까지 계속 울려요."
+          }
+        }
+      }
+    },
+    "NSContactsUsageDescription" : {
+      "comment" : "Privacy - Contacts Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets the agent look up a contact by name, phone number or email when you ask, for example to find someone's address before drafting an email. To answer you, the contact details it finds are sent with the conversation to the model provider you chose. The app never adds, changes or deletes a contact."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让智能体在你要求时按名字、电话或邮箱查找联系人，比如替你写邮件前查对方的地址。为回答你的问题，查到的联系人信息会随对话发送给你选择的模型服务商。App 不会添加、修改或删除任何联系人。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 AI 代理在你要求時依名字、電話或電子郵件尋找聯絡人，例如替你寫郵件前查對方的信箱。為回答你的問題，查到的聯絡人資訊會隨對話傳送給你選擇的模型服務供應商。App 不會新增、修改或刪除任何聯絡人。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que el agente busque un contacto por nombre, teléfono o correo cuando se lo pides, por ejemplo para encontrar la dirección de alguien antes de redactar un correo. Para responderte, los datos del contacto que encuentre se envían con la conversación al proveedor de modelos que hayas elegido. La app nunca añade, modifica ni elimina contactos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リクエストに応じて、エージェントが名前、電話番号、メールアドレスで連絡先を検索します。たとえばメールを書く前に相手のアドレスを調べます。質問に答えるため、見つかった連絡先情報は会話と一緒に、選択したモデルプロバイダへ送信されます。App が連絡先を追加、変更、削除することはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "요청하면 에이전트가 이름, 전화번호, 이메일로 연락처를 찾아요. 예를 들어 이메일을 쓰기 전에 상대방 주소를 찾아요. 질문에 답하기 위해 찾은 연락처 정보가 대화와 함께 선택한 모델 제공업체로 전송돼요. 앱은 연락처를 추가, 변경, 삭제하지 않아요."
+          }
+        }
+      }
+    },
+    "NSAppleMusicUsageDescription" : {
+      "comment" : "Privacy - Media Library Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets the agent and the Mini Apps you allow find songs, play them and control playback in your music library and Apple Music. To answer you, the agent sends the names of songs and playlists with the conversation to the model provider you chose."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让智能体和你允许的 Mini App 在你的音乐资料库和 Apple Music 里找歌、播放和控制播放。智能体为回答你的问题，会把歌曲和歌单的名称随对话发送给你选择的模型服务商。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 AI 代理和你允許的 Mini App 在你的音樂資料庫和 Apple Music 裡找歌曲、播放並控制播放。為回答你的問題，AI 代理會把歌曲和播放列表的名稱隨對話傳送給你選擇的模型服務供應商。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que el agente y las Mini Apps que autorices busquen canciones, las reproduzcan y controlen la reproducción en tu biblioteca de música y en Apple Music. Para responderte, el agente envía los nombres de las canciones y las listas con la conversación al proveedor de modelos que hayas elegido."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "エージェントと許可したミニアプリが、ミュージックライブラリや Apple Music で曲を探して再生し、再生を操作できるようにします。質問に答えるため、エージェントは曲やプレイリストの名前を会話と一緒に、選択したモデルプロバイダへ送信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "에이전트와 허용한 미니 앱이 음악 보관함과 Apple Music에서 노래를 찾고 재생하며 재생을 제어할 수 있어요. 질문에 답하기 위해 에이전트는 노래와 플레이리스트 이름을 대화와 함께 선택한 모델 제공업체로 전송해요."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Privacy - Photo Library Additions Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saves pictures from your conversations, conversations shared as images, share posters and the community group's QR code to your photo library, and lets Mini Apps you allow save pictures and videos there."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把对话里的图片、分享为图片的长图、分享海报和交流群二维码保存到相册，也让你允许过的 Mini App 把图片和视频存进相册。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把對話裡的圖片、以圖片分享的對話長圖、分享海報和交流群 QR Code 儲存到照片，也讓你允許過的 Mini App 把圖片和影片存進照片。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda en tu fototeca las imágenes de tus conversaciones, las conversaciones compartidas como imagen, los pósteres para compartir y el código QR del grupo de la comunidad, y permite que las miniapps que autorices guarden ahí imágenes y vídeos."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会話内の画像、画像として共有した会話、共有用ポスター、コミュニティグループのQRコードを写真ライブラリに保存します。許可したミニアプリも、画像やビデオをそこに保存できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "대화 속 이미지, 이미지로 공유한 대화, 공유 포스터와 커뮤니티 그룹 QR 코드를 사진 보관함에 저장해요. 허용한 미니 앱도 이미지와 동영상을 저장할 수 있어요."
+          }
+        }
+      }
+    },
+    "NSCalendarsWriteOnlyAccessUsageDescription" : {
+      "comment" : "Privacy - Calendars Write Only Access Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lets Mini Apps add events to your calendar. The system's event editor opens first each time, and nothing is saved until you tap Add."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让 Mini App 把日程添加到你的日历。每次都会先打开系统的日程编辑页，你点「添加」才会存。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讓 Mini App 把行程加入你的行事曆。每次都會先打開系統的行程編輯頁，你點「加入」才會儲存。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite que las miniapps añadan eventos a tu calendario. Cada vez se abre primero el editor de eventos del sistema, y no se guarda nada hasta que tocas Añadir."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ミニアプリがカレンダーに予定を追加できるようにします。毎回まずシステムの予定編集画面が開き、「追加」をタップするまで保存されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "미니 앱이 캘린더에 일정을 추가할 수 있게 해요. 매번 시스템의 일정 편집 화면이 먼저 열리고, '추가'를 탭해야 저장돼요."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "comment" : "Privacy - Local Network Usage Description",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接你填写的局域网地址，比如家里电脑上的连接器（MCP 服务）或 ComfyUI。智能体按你的要求访问局域网里的设备时也会用到。"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connects to local network addresses you enter, such as a connector (MCP server) or ComfyUI on your computer at home. Also used when the agent reaches devices on your local network at your request."
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連線到你填寫的區域網路位址，例如家裡電腦上的連接器（MCP 伺服器）或 ComfyUI。AI 代理依你的要求存取區域網路中的裝置時也會用到。"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite conectarse a las direcciones de la red local que introduces, como un conector (servidor MCP) o ComfyUI en el ordenador de casa. También se usa cuando el agente accede a dispositivos de tu red local a petición tuya."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入力したローカルネットワークのアドレス（自宅のコンピュータ上のコネクタ（MCP サーバー）や ComfyUI など）に接続します。リクエストに応じてエージェントがローカルネットワーク上のデバイスにアクセスするときにも使用します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "입력한 로컬 네트워크 주소(예: 집 컴퓨터의 커넥터(MCP 서버)나 ComfyUI)에 연결해요. 요청하면 에이전트가 로컬 네트워크의 기기에 접근할 때도 사용해요."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).task.*</string>
+	</array>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>$(DSH_DISPLAY_NAME)</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>KuroCat Workshop Asset</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>cc.kurocat.kurocat</string>
+				<string>cc.kurocat.kurokb</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>zh-Hans</string>
+		<string>zh-Hant</string>
+		<string>en</string>
+		<string>es</string>
+		<string>ja</string>
+		<string>ko</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>$(DSH_BUNDLE_ID)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(DSH_URL_SCHEME)</string>
+				<string>$(DSH_LEGACY_URL_SCHEME)</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>DshAppGroup</key>
+	<string>$(DSH_APP_GROUP)</string>
+	<key>DshAppStoreID</key>
+	<string>$(DSH_APP_STORE_ID)</string>
+	<key>DshAppleMusicAffiliateToken</key>
+	<string>$(DSH_APPLE_MUSIC_AFFILIATE_TOKEN)</string>
+	<key>DshEdition</key>
+	<string>$(DSH_EDITION)</string>
+	<key>DshGlobalAppStoreID</key>
+	<string>$(DSH_GLOBAL_APP_STORE_ID)</string>
+	<key>DshLegacyURLScheme</key>
+	<string>$(DSH_LEGACY_URL_SCHEME)</string>
+	<key>DshURLScheme</key>
+	<string>$(DSH_URL_SCHEME)</string>
+	<key>FishPocketAPIURL</key>
+	<string>$(FISH_POCKET_API_URL)</string>
+	<key>FishPocketContentProducer</key>
+	<string>$(FISH_POCKET_CONTENT_PRODUCER)</string>
+	<key>FishPocketStatsURL</key>
+	<string>$(FISH_POCKET_STATS_URL)</string>
+	<key>FishPocketStatsWebsite</key>
+	<string>$(FISH_POCKET_STATS_WEBSITE)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>ictrl</string>
+	</array>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>让智能体按你的要求设真正的闹钟。闹钟会穿透静音和专注模式，响到你关掉为止。</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<true/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>让智能体和你允许的 Mini App 在你的音乐资料库和 Apple Music 里找歌、播放和控制播放。智能体为回答你的问题，会把歌曲和歌单的名称随对话发送给你选择的模型服务商。</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>让智能体按你的要求查看和安排日程，你允许过的 Mini App 也可以读取日程。智能体读到的日程内容会随对话发送给你选择的模型服务商。</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>让 Mini App 把日程添加到你的日历。每次都会先打开系统的日程编辑页，你点「添加」才会存。</string>
+	<key>NSCameraUsageDescription</key>
+	<string>拍照后作为附件发给智能体，或扫描电脑上的登录二维码。Mini App 也能用它扫码；你允许过的 Mini App 还能在页面里显示相机画面。</string>
+	<key>NSContactsUsageDescription</key>
+	<string>让智能体在你要求时按名字、电话或邮箱查找联系人，比如替你写邮件前查对方的地址。为回答你的问题，查到的联系人信息会随对话发送给你选择的模型服务商。App 不会添加、修改或删除任何联系人。</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>忘记未成年人模式的监护人密码时，用面容 ID 确认是你本人，再设置新的密码。</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>让智能体在你问起时读取你的健康数据，比如步数、睡眠、心率。为回答你的问题，读到的数值会随对话发送给你选择的模型服务商。App 不会写入或修改任何健康数据。</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>这个版本不会向「健康」写入或修改任何数据。</string>
+	<key>NSHomeKitUsageDescription</key>
+	<string>让智能体按你的要求查看家里的配件和它们的状态，并按你设的写入方式改状态或执行场景。为回答你的问题，配件名称和状态会随对话发送给你选择的模型服务商。</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>连接你填写的局域网地址，比如家里电脑上的连接器（MCP 服务）或 ComfyUI。智能体按你的要求访问局域网里的设备时也会用到。</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>让智能体在你问「我在哪」「附近有什么」时读取一次当前位置，你允许过的 Mini App 也可以在用到时读取一次。只在用到时读，不会持续记录。智能体读到的位置会随对话发送给你选择的模型服务商。</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>按住输入栏说话时录音，把语音转成文字。录音直接发送给你在「语音输入」里设置的火山引擎识别服务，App 不保存录音；松手后识别出的文字会随对话发送给你选择的模型服务商。你允许过的 Mini App 也能在页面里使用麦克风。</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>把对话里的图片、分享为图片的长图、分享海报和交流群二维码保存到相册，也让你允许过的 Mini App 把图片和视频存进相册。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>让智能体在你问起时查看相册里有哪些照片、导出照片给本机识别，并按你在「本机能力」里设的写入方式帮你整理相册。为回答你的问题，相关信息会随对话发送给你选择的模型服务商。删除照片前 iOS 会再问你一次。</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>让智能体按你的要求查看和创建提醒。为回答你的问题，相关提醒内容会随对话发送给你选择的模型服务商。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>让智能体在你要求时读出录音文件里说了什么。默认只在本机识别，录音不离开手机；只有在明确指定云端识别时，录音才会发送给 Apple 的服务器。为回答你的问题，转写出的文字会随对话发送给你选择的模型服务商。这项能力不录音，也不使用麦克风。</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>INSendMessageIntent</string>
+	</array>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<true/>
+	</dict>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>Background</string>
+		<key>UIImageName</key>
+		<string>$(DSH_LAUNCH_MARK)</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<false/>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Fish Pocket Export</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.wsw.fishpocket.export</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>fishpocket</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Fish Pocket Mini App</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.wsw.fishpocket.miniapp</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>fishapp</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>KuroCat Skin</string>
+			<key>UTTypeIdentifier</key>
+			<string>cc.kurocat.kurocat</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>kurocat</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>KuroCat Keyboard Theme</string>
+			<key>UTTypeIdentifier</key>
+			<string>cc.kurocat.kurokb</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>kurokb</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+	<key>NSCalendarsUsageDescription</key>
+	<string>让智能体按你的要求查看和安排日程，你允许过的 Mini App 也可以读取日程。智能体读到的日程内容会随对话发送给你选择的模型服务商。</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>让智能体按你的要求查看和创建提醒。为回答你的问题，相关提醒内容会随对话发送给你选择的模型服务商。</string>
+</dict>
+</plist>

@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh-Hans": "记账",
+    "zh-Hant": "記帳",
+    "en": "Expenses",
+    "ja": "家計簿",
+    "ko": "가계부",
+    "es": "Gastos"
+  },
+  "icon": "🧾",
+  "color": "#E89A0C",
+  "sdk": "1.1",
+  "description": {
+    "zh-Hans": "拍张小票就记好一笔，看看这个月钱花在哪儿",
+    "zh-Hant": "拍張收據就記好一筆，看看這個月錢花在哪裡",
+    "en": "Snap a receipt to log it, and see where the month’s money went",
+    "ja": "レシートを撮るだけで記録、今月の使いみちがひと目でわかる",
+    "ko": "영수증을 찍으면 바로 기록, 이번 달 어디에 썼는지 한눈에",
+    "es": "Haz una foto al recibo y queda anotado; mira en qué se va el mes"
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; img-src data:; style-src 'unsafe-inline'">
+<title>Desk pet preview</title>
+<style>
+:root{color-scheme:light dark;--bg:#F4F3EF;--ink:#1C1C1E;--muted:#6E6E73;--bad:#B3261E}
+@media (prefers-color-scheme:dark){:root{--bg:#1C1C1E;--ink:#F2F2F7;--muted:#98989F;--bad:#FF8A80}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding:16px;text-align:center}
+canvas{display:block;width:100%;max-width:360px;height:auto;margin:0 auto}
+#closeup{max-width:448px}
+[hidden]{display:none!important}
+#closeup-label{color:var(--muted);font-size:13px;margin:20px 0 4px}
+#names{font-weight:600;margin:8px 0 0}
+#problems{color:var(--bad);text-align:left;white-space:pre-wrap;word-break:break-word;font:13px/1.45 ui-monospace,Menlo,monospace;margin:12px 0 0}
+</style>
+</head><body><main>
+<canvas width="1440" height="1280"></canvas>
+<p id="names"></p>
+<p id="closeup-label">Keyboard and mouse, close up</p>
+<canvas id="closeup" width="1200" height="340"></canvas>
+<pre id="problems" hidden></pre>
+</main>
+<!--PREVIEW-->
+<script src="spec.js"></script><script src="renderer.js"></script><script src="scene.js"></script><script src="preview.js"></script>
+</body></html>

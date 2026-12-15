@@ -1,0 +1,33 @@
+{
+  "name": "dsh-ios-engine",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.2.2-rc.5",
+    "@xrn1997/dsh-session-delete": "0.14.1",
+    "ds-bot": "0.4.7",
+    "dsh-image-gen": "0.11.4",
+    "iconv-lite": "0.7.3",
+    "just-bash": "3.6.2",
+    "node-addon-require-builtin-ios-arm64": "file:./shims/node-addon-require-builtin-ios-arm64",
+    "pnpm": "11.28.5",
+    "yaml": "2.9.1"
+  },
+  "overrides": {
+    "zod": "4.6.7",
+    "@deepseek-ai/dsh-fs-patch": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-ptc-runtime": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-sandbox": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-sandbox-policy": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-scope": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-executor-native": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tool-executor-ptc": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-web": "0.2.2-rc.5"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

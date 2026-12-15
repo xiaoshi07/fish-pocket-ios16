@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="amber" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#FFCB5C"/>
+      <stop offset="0.5" stop-color="#F59A12"/>
+      <stop offset="1" stop-color="#D66A06"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0" cy="0" r="0.8">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glass" cx="0.38" cy="0.34" r="0.75">
+      <stop offset="0" stop-color="#5A4632"/>
+      <stop offset="1" stop-color="#211912"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#amber)"/>
+  <rect width="1024" height="1024" fill="url(#shine)"/>
+  <g fill="#7A3A00" fill-opacity="0.24">
+    <rect x="370" y="290" width="200" height="120" rx="38"/>
+    <rect x="212" y="362" width="600" height="420" rx="100"/>
+  </g>
+  <g fill="#fff">
+    <rect x="370" y="262" width="200" height="120" rx="38"/>
+    <rect x="212" y="334" width="600" height="420" rx="100"/>
+  </g>
+  <circle cx="512" cy="550" r="160" fill="#F2E6D6"/>
+  <circle cx="512" cy="550" r="128" fill="url(#glass)"/>
+  <path d="M512 466Q524 538 596 550Q524 562 512 634Q500 562 428 550Q500 538 512 466Z" fill="#FFB21E"/>
+  <circle cx="555" cy="507" r="12" fill="#fff" fill-opacity="0.55"/>
+  <circle cx="724" cy="420" r="24" fill="#F59A12"/>
+  <path d="M812 170Q819 211 860 218Q819 225 812 266Q805 225 764 218Q805 211 812 170Z" fill="#fff"/>
+  <path d="M190 210Q194 233 217 237Q194 241 190 264Q186 241 163 237Q186 233 190 210Z" fill="#fff" fill-opacity="0.75"/>
+</svg>

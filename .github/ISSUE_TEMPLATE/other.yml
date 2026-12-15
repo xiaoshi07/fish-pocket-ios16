@@ -1,0 +1,23 @@
+name: 其他 / Other
+description: 不属于上面几类的事，比如文档和官网教程的问题、方案讨论 / Anything else, such as docs, website tutorials or design discussions
+body:
+  - type: markdown
+    attributes:
+      value: |
+        App 出错、崩溃、显示不对，请用「问题报告」；想要新功能，请用「功能建议」。那两个模板列出了我们复现和判断需要的信息，用这张提的问题报告，我们多半还得回头问你一遍。
+
+        怎么用、在哪设置这类问题，先到 [Discord 社区](https://discord.gg/VSzN4jUwWm) 或 README 里的微信交流群问。
+
+        ---
+
+        For crashes, errors or broken features, use "Bug report"; for new features, use "Feature request". Those templates ask for what we need to reproduce and decide, so we'd likely have to ask again otherwise.
+
+        For how-to questions, ask in our [Discord community](https://discord.gg/VSzN4jUwWm) first.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 说明 / Description
+      description: 想说的事。涉及某个页面或文档的，附上链接或截图。 / What you'd like to tell us. Include links or screenshots for pages or docs.
+    validations:
+      required: true

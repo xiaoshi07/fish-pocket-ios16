@@ -1,0 +1,31 @@
+{
+  "name": {
+    "zh-Hans": "水果翻翻",
+    "zh-Hant": "水果翻翻",
+    "en": "Fruit Flip",
+    "ja": "フルーツめくり",
+    "ko": "과일 짝맞추기",
+    "es": "Frutas pareja"
+  },
+  "icon": "🍉",
+  "color": "#FF7A5C",
+  "sdk": "1.0",
+  "description": {
+    "zh-Hans": "翻牌找出一样的水果，看几步能翻完",
+    "zh-Hant": "翻牌找出一樣的水果，看幾步能翻完",
+    "en": "Flip cards to match the fruit in as few moves as you can",
+    "ja": "カードをめくって同じフルーツをそろえよう",
+    "ko": "카드를 뒤집어 같은 과일을 찾아요",
+    "es": "Da la vuelta a las cartas y empareja las frutas"
+  },
+  "permissions": {
+    "photos": {
+      "zh-Hans": "通关后把成绩卡存到相册",
+      "zh-Hant": "過關後把成績卡存到相簿",
+      "en": "To save your score card to Photos after a win",
+      "ja": "クリアしたあと、成績カードを写真に保存するため",
+      "ko": "다 맞춘 뒤 점수 카드를 사진에 저장하려고 해요",
+      "es": "Para guardar tu tarjeta de puntuación en Fotos al ganar"
+    }
+  }
+}

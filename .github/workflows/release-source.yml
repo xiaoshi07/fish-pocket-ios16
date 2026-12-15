@@ -1,0 +1,25 @@
+# release 只接受来自本仓库 main 的 PR。这个检查在 release 的分支规则里设为必须通过。
+name: release 来源检查
+
+on:
+  pull_request:
+    branches: [release]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  only-from-main:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 只允许从 main 合入 release
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          THIS_REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REF" != "main" ] || [ "$HEAD_REPO" != "$THIS_REPO" ]; then
+            echo "::error::release 只接受来自本仓库 main 的 PR，当前来源是 $HEAD_REPO:$HEAD_REF"
+            exit 1
+          fi
+          echo "来源是 main，可以合入 release"

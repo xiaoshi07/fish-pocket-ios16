@@ -1,0 +1,598 @@
+name: DshIOS
+options:
+  bundleIdPrefix: com.wsw
+  deploymentTarget:
+    iOS: "16.1"
+    # iOS 16.1: Live Activity (ActivityKit) requires 16.1; the watch app (DshWatch) was removed for the iOS 16 build.
+  createIntermediateGroups: true
+  # The String Catalogs' source language: the UI is written in Chinese (Shared/Localizable.xcstrings).
+  developmentLanguage: zh-Hans
+packages:
+  # Xcode Cloud builds with the pins in ci_scripts/Package.resolved: after changing a version
+  # here, build once and copy DshIOS.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved over it.
+  SwiftTerm:
+    url: https://github.com/migueldeicaza/SwiftTerm
+    exactVersion: 1.10.0
+  # Typesets the LaTeX in replies (Views/MathFormula.swift).
+  SwiftMath:
+    url: https://github.com/mgriebling/SwiftMath
+    exactVersion: 1.7.3
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    # One version everywhere: the app, its extension, the App Store and the `v<version>` release tag.
+    # Changing it sends the TestFlight public beta back through review: a beta build bumps the build number.
+    # App Store and GitHub releases do bump it, or the update check never sees them.
+    MARKETING_VERSION: "1.2.6"
+    CURRENT_PROJECT_VERSION: "12"
+    # UI strings: SwiftUI literals and String(localized:) go to the String Catalog at build time.
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    # The app's bundle ID; its extensions and the watch app add a suffix to it. These settings are the
+    # mainland China app's (its ICP filing names this ID); the international app's targets replace
+    # them with the GlobalEdition group below.
+    # iOS 16 build: its own bundle ID, App Group and URL scheme so it can be installed
+    # alongside the App Store edition (TrollStore installs do not replace it).
+    DSH_BUNDLE_ID: com.wsw.fishpocket.ios16
+    # The app's App Store id (AppStoreApp.swift): its page, where people rate it, the share poster's QR code.
+    DSH_APP_STORE_ID: "6830703602"
+    # Which edition this build is (Core/Edition.swift). `cn`, the mainland
+    # China edition, lists only model and image services in mainland China on its own screens;
+    # `global` lists them all.
+    DSH_EDITION: cn
+    # Fish Pocket Global's App Store id: the mainland edition points to it when its App Store is
+    # outside mainland China (Core/GlobalEditionOffer.swift).
+    DSH_GLOBAL_APP_STORE_ID: "6841116721"
+    # The name under the icon (also the share sheet's, the widgets' and the watch app's), and the main
+    # icon set (the watch app has one of the same name). The international app's are its own, so the
+    # two can be told apart on one home screen; docs/design/brand/make-icons.py draws AppIconGlobal.
+    DSH_DISPLAY_NAME: Fish Pocket 16
+    DSH_APP_ICON: AppIcon
+    # The launch screen's mark, which the engine start-up screen keeps in place (AppStoreApp.launchMark):
+    # the main icon with rounded corners, drawn for each edition by the same script.
+    DSH_LAUNCH_MARK: LaunchMark
+    # The container the app and the widget extension share (widget snapshot). Rename it with the bundle ID.
+    DSH_APP_GROUP: group.com.wsw.fishpocket.ios16
+    # The app's link scheme (Shared/DshLink.swift): every link the app makes uses it, the widgets and
+    # the share extension open the app with it. A side-by-side test build takes its own, or its links
+    # can land in the installed app.
+    DSH_URL_SCHEME: fishpocket16
+    # The scheme before `fishpocket`, still registered so old links open the app: home-screen icons
+    # (`scheme=dsh`), Shortcuts, NFC automations, links in old chats. The app never makes one.
+    # A side-by-side test build sets it empty, or it takes `dsh://` links from the installed app.
+    # Empty in the iOS 16 build: `dsh://` stays with the App Store edition.
+    DSH_LEGACY_URL_SCHEME: ""
+    # Keeps the build machine's home directory out of __FILE__ in the C sources (native/git,
+    # WebRTC's RTC_CHECK) of the builds that leave this Mac.
+    DSH_MACRO_PREFIX_MAP: -fmacro-prefix-map=$(SRCROOT:dir:standardizepath)=.
+  configs:
+    # Debug builds share one compilation cache, Xcode's own default one. Release (Xcode Cloud's
+    # archives) compiles without it.
+    Debug:
+      COMPILATION_CACHE_ENABLE_CACHING: YES
+      COMPILATION_CACHE_CAS_PATH: $(HOME)/Library/Developer/Xcode/DerivedData/CompilationCache.noindex
+      COMPILATION_CACHE_LIMIT_SIZE: 20G
+      # A worktree hits what another one compiled only when paths are mapped to fixed prefixes:
+      # /^src for app/ (Xcode's own), and these two. scripts/local-env.sh turns the mapping on
+      # for command-line builds (CLAUDE.md, 本地编译缓存); without it these do nothing.
+      SWIFT_OTHER_PREFIX_MAPPINGS: ["$(PROJECT_DIR:dir:standardizepath)/native=/^native", "$(PROJECT_DIR:dir:standardizepath)/vendor=/^vendor"]
+      CLANG_OTHER_PREFIX_MAPPINGS: ["$(PROJECT_DIR:dir:standardizepath)/native=/^native", "$(PROJECT_DIR:dir:standardizepath)/vendor=/^vendor"]
+      # The absolute path in it would make every checkout's key differ; mapped builds write
+      # /^native into __FILE__ instead, and Debug builds stay on this Mac and its devices.
+      DSH_MACRO_PREFIX_MAP: ""
+# The international edition, App Store app「Fish Pocket Global」: the same app under another bundle ID.
+# Its own App Group and link scheme, since both editions can be installed side by side; no legacy
+# `dsh` scheme, which stays with the mainland app that old icons and shortcuts point at.
+settingGroups:
+  GlobalEdition:
+    DSH_BUNDLE_ID: com.wsw.fishpocket.global
+    DSH_APP_STORE_ID: "6841116721"
+    DSH_EDITION: global
+    DSH_DISPLAY_NAME: Fish Pocket Global
+    DSH_APP_ICON: AppIconGlobal
+    DSH_LAUNCH_MARK: LaunchMarkGlobal
+    DSH_APP_GROUP: group.com.wsw.fishpocket.global
+    DSH_URL_SCHEME: fishpocketglobal
+    DSH_LEGACY_URL_SCHEME: ""
+# The app, its two extensions and the watch app, once per edition (targets below): each edition is
+# its own App Store app, and Xcode Cloud ties one App Store app to one app target. The sources are
+# the same; `${edition}` is empty for the mainland targets and `Global` for the international ones.
+targetTemplates:
+  App:
+    type: application
+    platform: iOS
+    # A shared scheme in the generated project: Xcode Cloud builds only those.
+    scheme: {}
+    sources:
+      - path: DshIOS
+        excludes:
+          - "MiniApps/MiniAppExamples/**"
+          - "KuroWorkshopRenderer/**"
+      - path: DshIOS/KuroWorkshopRenderer
+        type: folder
+        buildPhase: resources
+      # 我的应用's examples, each a folder as the agent would write one (MiniAppExamples.swift).
+      - path: DshIOS/MiniApps/MiniAppExamples
+        type: folder
+        buildPhase: resources
+      - path: Shared
+      # What the phone sends the watch and what the watch sends back.
+      - path: WatchShared
+      # Built by scripts/build-engine.sh; copied into the bundle as-is.
+      - path: build/nodejs-project
+        type: folder
+        buildPhase: resources
+      # git for the engine: libgit2 behind N-API, registered as the linked binding `dsh_git`.
+      - path: ../native/git
+      # Images for the engine: ImageIO behind N-API, registered as the linked binding `dsh_image`.
+      - path: ../native/image
+      # The iOS frameworks the agent may reach, behind N-API: linked binding `dsh_ios_native`.
+      - path: ../native/ios-native
+      # The engine's filesystem view, for the Node entry points libc cannot reach, and dup(): linked binding `dsh_root`.
+      - path: ../native/root/binding.c
+      # Python for the engine: embedded CPython, one subinterpreter per process: linked binding `dsh_python`.
+      - path: ../native/python
+        # CPython's framework headers include each other with quotes.
+        compilerFlags: [-Wno-quoted-include-in-framework-header]
+      # ffmpeg and ffprobe for the engine, one thread per run: linked binding `dsh_ffmpeg`.
+      # Only the binding: tool.c and the rest of native/ffmpeg go into FFmpeg.framework.
+      - path: ../native/ffmpeg/binding.c
+    dependencies:
+      # First: the app's own libc calls (libgit2) bind to it by link order, as Node's do by its load command.
+      - target: DshRoot
+      - framework: ../vendor/nodejs-mobile/rooted/NodeMobile.xcframework
+        embed: true
+      # python.org's iOS CPython, pointed at DshRoot (scripts/fetch-python.sh).
+      - framework: ../vendor/python/rooted/Python.xcframework
+        embed: true
+      # FFmpeg (LGPL) as a dynamic framework, pointed at DshRoot (scripts/build-ffmpeg.sh).
+      - framework: ../vendor/ffmpeg/FFmpeg.xcframework
+        embed: true
+      # Static libgit2 (scripts/build-libgit2.sh); HTTPS through Security.framework.
+      - framework: ../vendor/libgit2/Libgit2.xcframework
+        embed: false
+      # WebRTC's echo canceller for the voice call (native/aec3).
+      - target: DshAec3
+      - sdk: Security.framework
+      - sdk: ImageIO.framework
+      - sdk: CoreGraphics.framework
+      # native/ios-native: local notifications, audio files and the calendar.
+      - sdk: UserNotifications.framework
+      - sdk: AVFoundation.framework
+      - sdk: EventKit.framework
+      # 写日历走系统自带的事件编辑器（EKEventEditViewController）。
+      - sdk: EventKitUI.framework
+      # native/ios-native 的 nlp：认语言、人名地名、按语义排序，全在本机算。
+      - sdk: NaturalLanguage.framework
+      # native/ios-native 的 maps：搜地点、算路线和到达时间，不读用户位置。
+      - sdk: MapKit.framework
+      # native/ios-native 的 vision：OCR、条码、图像分类、人脸框，全在本机算。
+      - sdk: Vision.framework
+      # native/ios-native 的 location：取一次位置、地址与坐标互转。
+      - sdk: CoreLocation.framework
+      # native/ios-native 的 transcribe：把录音文件转成文字。只读文件，不录音。
+      - sdk: Speech.framework
+      # native/ios-native 的 health：读步数、睡眠、心率等。只读，不写。
+      - sdk: HealthKit.framework
+      # native/ios-native 的 homekit：看家里有什么、改一个配件的状态、跑一个场景。
+      - sdk: HomeKit.framework
+      # native/ios-native 的 photos：读相册元数据、导出一张给本机识别。不增不改不删。
+      - sdk: Photos.framework
+      # native/ios-native 的 alarm：真闹钟。weak link 不能省——部署目标是 17.0，
+      # AlarmKit 要 26.0，强链接会让 17–25 的机器在 dyld 阶段就起不来，而不是
+      # 用到这个能力才失败。
+      - sdk: AlarmKit.framework
+        weak: true
+      # native/ios-native 的 contacts：按名字、电话或邮箱查联系人。只读。
+      - sdk: Contacts.framework
+      # native/ios-native 的 compose：系统自带的邮件和短信撰写页，发不发由用户点。
+      - sdk: MessageUI.framework
+      # compose 给附件定 MIME 类型、files 给选取器定可选类型，都靠 UTType。
+      - sdk: UniformTypeIdentifiers.framework
+      # native/ios-native 的 music：查音乐资料库、控制系统播放器。
+      - sdk: MediaPlayer.framework
+      # native/ios-native 的 weather：某个坐标的天气和预报。要 App ID 开了 WeatherKit
+      # 才答得出来，见 docs/native-services.md。
+      - sdk: WeatherKit.framework
+      # music 的 Apple Music 曲库那一半（MusicCatalogProvider.swift）。不要 entitlement，
+      # 但 App ID 要开 MusicKit 这项 App Service，不然拿不到开发者令牌。
+      - sdk: MusicKit.framework
+      - sdk: libz.tbd
+      - sdk: libiconv.tbd
+      - package: SwiftTerm
+      - package: SwiftMath
+      - target: DshLiveActivity${edition}
+      # 系统分享面板里的 Fish Pocket：别的 App 分享的内容进新对话或某个 Bot 的输入框。
+      - target: DshShare${edition}
+      # The watch app (DshWatch) is not bundled in the iOS 16 build.
+    preBuildScripts:
+      # The mainland edition's release build writes the service's code into the metadata of the
+      # pictures it hands on (Views/AIMark.swift). Without FISH_POCKET_CONTENT_PRODUCER those would
+      # name the app instead, so the build stops here; Debug builds and the other edition go on.
+      - name: Check content producer code
+        basedOnDependencyAnalysis: false
+        script: |
+          producer="$(printf '%s' "${FISH_POCKET_CONTENT_PRODUCER:-}" | tr -d '[:space:]')"
+          if [ "$CONFIGURATION" = "Release" ] && [ "$DSH_EDITION" = "cn" ] && [ -z "$producer" ]; then
+            echo "error: FISH_POCKET_CONTENT_PRODUCER is empty. The mainland release build needs the service's code for the metadata of the pictures it hands on: set it in .env.local or the workflow's environment, or pass it to xcodebuild."
+            exit 1
+          fi
+    postBuildScripts:
+      # CPython's standard library into the bundle (python/lib), and each extension
+      # module turned into a framework under Frameworks, as App Store binaries must be:
+      # the steps CPython documents for iOS apps (Python.xcframework/build/utils.sh).
+      - name: Install Python standard library
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          source "$PROJECT_DIR/../vendor/python/rooted/Python.xcframework/build/utils.sh"
+          # Unsigned builds (CI) still need a valid identity for codesign: ad hoc.
+          export EXPANDED_CODE_SIGN_IDENTITY="${EXPANDED_CODE_SIGN_IDENTITY:--}"
+          install_python ../vendor/python/rooted/Python.xcframework
+          # The Python packages the app bundles (python/site-packages, scripts/fetch-python-packages.sh),
+          # their extension modules turned into frameworks the same way.
+          if [ "$EFFECTIVE_PLATFORM_NAME" = "-iphonesimulator" ]; then sdk=iphonesimulator; else sdk=iphoneos; fi
+          packages="$PROJECT_DIR/../vendor/python-packages/$sdk/site-packages"
+          if [ ! -d "$packages" ]; then
+            echo "error: $packages is missing: run scripts/fetch-python-packages.sh"
+            exit 1
+          fi
+          rsync -a --delete "$packages/" "$CODESIGNING_FOLDER_PATH/python/site-packages/"
+          process_dylibs ../vendor/python/rooted/Python.xcframework python/site-packages
+    info:
+      path: DshIOS/Info.plist
+      properties:
+        CFBundleDisplayName: $(DSH_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # The fallback when none of the reader's languages is translated: English, not the Chinese source.
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [zh-Hans, zh-Hant, en, es, ja, ko]
+        # Launch: the page colour and the mark, which the engine start-up screen keeps in place.
+        UILaunchScreen:
+          UIColorName: Background
+          UIImageName: $(DSH_LAUNCH_MARK)
+          UIImageRespectsSafeAreaInsets: false
+        # iPhone: upright only. Turned upright from sideways on a big iPhone, iOS 26 and 27 crashed in
+        # the system's rotation (a tab out of sight held the conversation's inspector), and the phone
+        # held sideways was hardly used. iPhone Duo open, folded and half open, and iPad turned or
+        # resized, never did it.
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        # iPad: several windows, each on its own conversation (one engine connection).
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        # ProMotion: without this an iPhone app stays at 60 Hz.
+        CADisableMinimumFrameDurationOnPhone: true
+        # 输入框的「拍照」(C-104)，和远程控制的扫码登录。
+        NSCameraUsageDescription: 拍照后作为附件发给智能体，或扫描电脑上的登录二维码。Mini App 也能用它扫码；你允许过的 Mini App 还能在页面里显示相机画面。
+        # 本机能力「日历」。这条弹窗是用户在点「允许」前唯一一次被告知的机会，
+        # 所以第二句写明数据会随对话发出去（docs/native-services.md §6.2.1）。
+        # iOS 17 起读日历必须要 full access，没有只读档。
+        NSCalendarsFullAccessUsageDescription: 让智能体按你的要求查看和安排日程，你允许过的 Mini App 也可以读取日程。智能体读到的日程内容会随对话发送给你选择的模型服务商。
+        # iOS 16 及更早读取日历需要旧的权限键（iOS 17 起改为 FullAccess）。
+        NSCalendarsUsageDescription: 让智能体按你的要求查看和安排日程，你允许过的 Mini App 也可以读取日程。智能体读到的日程内容会随对话发送给你选择的模型服务商。
+        # iOS 16 及更早读写提醒需要旧的权限键（iOS 17 起改为 FullAccess）。
+        NSRemindersUsageDescription: 让智能体按你的要求查看和创建提醒。为回答你的问题，相关提醒内容会随对话发送给你选择的模型服务商。
+        # Mini App 的「添加日程」：只要能添加，系统编辑页由用户点「添加」才存（MiniAppPermissions.swift）。
+        NSCalendarsWriteOnlyAccessUsageDescription: 让 Mini App 把日程添加到你的日历。每次都会先打开系统的日程编辑页，你点「添加」才会存。
+        # 本机能力「提醒」。同样的理由：第二句是产品选择，不是硬性要求。
+        NSRemindersFullAccessUsageDescription: 让智能体按你的要求查看和创建提醒。为回答你的问题，相关提醒内容会随对话发送给你选择的模型服务商。
+        NSPhotoLibraryAddUsageDescription: 把对话里的图片、分享为图片的长图、分享海报和交流群二维码保存到相册，也让你允许过的 Mini App 把图片和视频存进相册。
+        # 本机能力「位置」。只要 when-in-use，不做任何后台或持续定位，所以第一句
+        # 就说清楚是「用到的时候问一次」，免得用户以为我们在跟着他。
+        NSLocationWhenInUseUsageDescription: 让智能体在你问「我在哪」「附近有什么」时读取一次当前位置，你允许过的 Mini App 也可以在用到时读取一次。只在用到时读，不会持续记录。智能体读到的位置会随对话发送给你选择的模型服务商。
+        # 本机能力「健康」。iOS 查不到读权限的状态（Apple 故意不给，防推断），
+        # 所以这个框是用户唯一一次被完整告知的机会，必须把「会发给模型服务商」
+        # 说在前面（§6.1）。只读，App 从不请求写权限。
+        NSHealthShareUsageDescription: 让智能体在你问起时读取你的健康数据，比如步数、睡眠、心率。为回答你的问题，读到的数值会随对话发送给你选择的模型服务商。App 不会写入或修改任何健康数据。
+        # 只要带 HealthKit entitlement，Info.plist 就必须同时有 Update 描述，哪怕从不请求写权限。
+        # 所以这句只说一件事：不写。
+        NSHealthUpdateUsageDescription: 这个版本不会向「健康」写入或修改任何数据。
+        # 未成年人模式忘记监护人密码时，用这台设备的面容 ID 或锁屏密码验证后设置新密码。
+        NSFaceIDUsageDescription: 忘记未成年人模式的监护人密码时，用面容 ID 确认是你本人，再设置新的密码。
+        # 按住说话（语音输入）。录音只在按住时进行，直接发给用户自己配置的火山引擎。
+        NSMicrophoneUsageDescription: 按住输入栏说话时录音，把语音转成文字。录音直接发送给你在「语音输入」里设置的火山引擎识别服务，App 不保存录音；松手后识别出的文字会随对话发送给你选择的模型服务商。你允许过的 Mini App 也能在页面里使用麦克风。
+        # 本机能力「语音转写」。只转写已有的录音文件，不录音、不要麦克风权限。
+        # 第二句是重点：默认只在本机识别，走云端必须调用方显式指定。
+        NSSpeechRecognitionUsageDescription: 让智能体在你要求时读出录音文件里说了什么。默认只在本机识别，录音不离开手机；只有在明确指定云端识别时，录音才会发送给 Apple 的服务器。为回答你的问题，转写出的文字会随对话发送给你选择的模型服务商。这项能力不录音，也不使用麦克风。
+        # 本机能力「智能家居」。写操作走用户自己设的写入方式，所以第一句把
+        # 「查看」和「控制」都说在前面。
+        NSHomeKitUsageDescription: 让智能体按你的要求查看家里的配件和它们的状态，并按你设的写入方式改状态或执行场景。为回答你的问题，配件名称和状态会随对话发送给你选择的模型服务商。
+        # 本机能力「照片」。和上面那条 Add 是两个不同的 access level：Add 是存
+        # 分享海报用的，这条是读写。写入受「本机能力」里的写入方式管，删除时
+        # iOS 自己还会弹框，所以最后一句说的是实情。
+        NSPhotoLibraryUsageDescription: 让智能体在你问起时查看相册里有哪些照片、导出照片给本机识别，并按你在「本机能力」里设的写入方式帮你整理相册。为回答你的问题，相关信息会随对话发送给你选择的模型服务商。删除照片前 iOS 会再问你一次。
+        # 本机能力「闹钟」。把「穿透静音」写进去：这是用户在授权框上唯一一次
+        # 能知道自己批的是什么的机会，而它比通知强得多。
+        NSAlarmKitUsageDescription: 让智能体按你的要求设真正的闹钟。闹钟会穿透静音和专注模式，响到你关掉为止。
+        # 本机能力「通讯录」。只读，所以最后一句和照片那条一样是实情。
+        NSContactsUsageDescription: 让智能体在你要求时按名字、电话或邮箱查找联系人，比如替你写邮件前查对方的地址。为回答你的问题，查到的联系人信息会随对话发送给你选择的模型服务商。App 不会添加、修改或删除任何联系人。
+        # 本机能力「音乐」。键名里有 AppleMusic，管的其实是整个媒体资料库。
+        NSAppleMusicUsageDescription: 让智能体和你允许的 Mini App 在你的音乐资料库和 Apple Music 里找歌、播放和控制播放。智能体为回答你的问题，会把歌曲和歌单的名称随对话发送给你选择的模型服务商。
+        # Only standard TLS/HTTPS through Security.framework and Node's OpenSSL; no proprietary crypto.
+        ITSAppUsesNonExemptEncryption: false
+        # 连局域网地址时（自己添加的 http 连接器、ComfyUI、智能体访问家里的设备），iOS 先弹「本地网络」授权。
+        NSLocalNetworkUsageDescription: 连接你填写的局域网地址，比如家里电脑上的连接器（MCP 服务）或 ComfyUI。智能体按你的要求访问局域网里的设备时也会用到。
+        # The engine serves plain HTTP on 127.0.0.1 only.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          # The workbench browser previews what the agent serves, plain http included.
+          NSAllowsArbitraryLoadsInWebContent: true
+        # BackgroundKeeper: silent audio when 后台保活 →「静音音频」 is on (the default; with「仅在有未完成任务或计划时」,
+        # also the default, only while the 活动 tab lists work),
+        # and continued-processing tasks while sessions run when「任务续跑」 is on (iOS 26, off by default).
+        UIBackgroundModes: [audio]
+        BGTaskSchedulerPermittedIdentifiers: ["$(PRODUCT_BUNDLE_IDENTIFIER).task.*"]
+        # Agent status on the lock screen and in the Dynamic Island (LiveActivityController).
+        NSSupportsLiveActivities: true
+        # What 设置 → 导出 Bot writes (DataExport, docs/export-format.md): JSON with its own
+        # extension, declared here so other apps can offer to open it.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.wsw.fishpocket.export
+            UTTypeDescription: Fish Pocket Export
+            UTTypeConformsTo: [public.json, public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [fishpocket]
+          # A Mini App exported to a file (MiniAppArchive.swift); the international edition imports
+          # one from the Mini Apps page or the share sheet.
+          - UTTypeIdentifier: com.wsw.fishpocket.miniapp
+            UTTypeDescription: Fish Pocket Mini App
+            UTTypeConformsTo: [public.json, public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [fishapp]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: cc.kurocat.kurocat
+            UTTypeDescription: KuroCat Skin
+            UTTypeConformsTo: [public.json, public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [kurocat]
+          - UTTypeIdentifier: cc.kurocat.kurokb
+            UTTypeDescription: KuroCat Keyboard Theme
+            UTTypeConformsTo: [public.json, public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [kurokb]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: KuroCat Workshop Asset
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [cc.kurocat.kurocat, cc.kurocat.kurokb]
+        # Required with document types (ITMS-90737). DeskPetLibrary reads an opened file through
+        # its security scope, so it can stay where it is; without UIFileSharingEnabled the app's
+        # own files still do not show in Files.
+        LSSupportsOpeningDocumentsInPlace: true
+        # fishpocket://session/<id>, fishpocket://new and the rest (Shared/DshLink.swift); `dsh` only
+        # for old links. An empty legacy scheme (a test build) registers nothing.
+        CFBundleURLTypes:
+          - CFBundleURLName: $(DSH_BUNDLE_ID)
+            CFBundleURLSchemes: ["$(DSH_URL_SCHEME)", "$(DSH_LEGACY_URL_SCHEME)"]
+        # Fish Pocket credits (FishPocketAPI): the service's https origin; empty hides the feature.
+        FishPocketAPIURL: $(FISH_POCKET_API_URL)
+        # Who made the pictures the app draws, in their metadata (Views/AIMark.swift); empty names the app.
+        FishPocketContentProducer: $(FISH_POCKET_CONTENT_PRODUCER)
+        # Usage statistics (Core/Telemetry.swift): where they go and this app's website there; either empty sends none.
+        FishPocketStatsURL: $(FISH_POCKET_STATS_URL)
+        FishPocketStatsWebsite: $(FISH_POCKET_STATS_WEBSITE)
+        # Shared/WidgetSnapshot.swift reads the group from here.
+        DshAppGroup: $(DSH_APP_GROUP)
+        DshURLScheme: $(DSH_URL_SCHEME)
+        DshLegacyURLScheme: $(DSH_LEGACY_URL_SCHEME)
+        DshAppStoreID: $(DSH_APP_STORE_ID)
+        DshGlobalAppStoreID: $(DSH_GLOBAL_APP_STORE_ID)
+        # Core/Edition.swift: `cn` or `global`.
+        DshEdition: $(DSH_EDITION)
+        # Apple Music's subscription offer (MiniApps/MiniAppMusic.swift): the affiliate token; empty: none.
+        DshAppleMusicAffiliateToken: $(DSH_APPLE_MUSIC_AFFILIATE_TOKEN)
+        # 本机能力 → 操控其他 App asks whether iCTRL is installed (Views/PhoneControlView.swift).
+        LSApplicationQueriesSchemes: [ictrl]
+        # The messages it reports sending to Bots and groups (DshIOS/ShareSuggestions.swift).
+        NSUserActivityTypes: [INSendMessageIntent]
+    entitlements:
+      path: DshIOS/DshIOS.entitlements
+      properties:
+        com.apple.security.application-groups: ["$(DSH_APP_GROUP)"]
+        # Sign in with Apple (Fish Pocket accounts).
+        com.apple.developer.applesignin: [Default]
+        # 本机能力「健康」。只读：写健康数据责任太大，而且「不得写入虚假数据」
+        # 是硬条款（docs/native-services.md §3、§6.1）。
+        com.apple.developer.healthkit: true
+        # 本机能力「智能家居」。没有它 HomeKit 返回零个家，而那个「零」和「用户
+        # 真的没配过家」长得一模一样——会把配置问题伪装成代码问题。
+        com.apple.developer.homekit: true
+        # 本机能力「天气」和 Mini App 的 weather.*。没有它 WeatherKit 每次都拒绝
+        # （App ID 上也要开 WeatherKit，Capabilities 和 App Services 两处）。
+        com.apple.developer.weatherkit: true
+        # App Attest (Core/DeviceProof.swift): the Fish Pocket service counts text codes per device.
+        # Production in every build, debug ones too, so they prove themselves to the live service;
+        # the App ID needs App Attest on.
+        com.apple.developer.devicecheck.appattest-environment: production
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(DSH_BUNDLE_ID)
+        ASSETCATALOG_COMPILER_APPICON_NAME: $(DSH_APP_ICON)
+        # The Fish Pocket API origin (https://…). Empty in source builds: forks and local
+        # builds run without the service; the release build sets it.
+        FISH_POCKET_API_URL: ""
+        # The Apple Services Performance Partners token for Apple Music's subscription offer.
+        # Empty in source builds; the release build sets it, like FISH_POCKET_API_URL.
+        DSH_APPLE_MUSIC_AFFILIATE_TOKEN: ""
+        # The service's code for the pictures' metadata (Views/AIMark.swift). Empty in source builds;
+        # the release build sets it, as it does the API origin.
+        FISH_POCKET_CONTENT_PRODUCER: ""
+        # The service's usage statistics (Core/Telemetry.swift): their https address, and this app's
+        # website there (a UUID; each edition has its own). Empty in source builds, which send no
+        # statistics; the release build sets them, like FISH_POCKET_API_URL.
+        FISH_POCKET_STATS_URL: ""
+        FISH_POCKET_STATS_WEBSITE: ""
+        # Design tokens (docs/design/README.md §3) live in Assets.xcassets; the accent is the ink colour.
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # The icons people can switch to in Settings (DshIOS/Views/AppIconPage.swift); drawn by docs/design/brand (make-icons.py and the make-*-icons.swift scripts).
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIcon-Pink AppIcon-Mint AppIcon-Violet AppIcon-Sticker AppIcon-Geometric AppIcon-Pixel AppIcon-Whale AppIcon-WordPixel AppIcon-WordPoster AppIcon-WordMono
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        HEADER_SEARCH_PATHS: ["$(SRCROOT)/../vendor/nodejs-mobile/ios/include/node", "$(SRCROOT)/../vendor/libgit2/ios-arm64/include", "$(SRCROOT)/../native/ios-native", "$(SRCROOT)/../native/root", "$(SRCROOT)/../native/aec3/include"]
+        # Lets SwiftUI read the addon's capability table (DshNativeCapabilities.h).
+        SWIFT_OBJC_BRIDGING_HEADER: "$(SRCROOT)/DshIOS/DshIOS-Bridging-Header.h"
+        GCC_PREPROCESSOR_DEFINITIONS: ["$(inherited)", "DSH_GIT_LINKED=1", "DSH_IMAGE_LINKED=1", "DSH_IOS_NATIVE_LINKED=1"]
+        # __FILE__ in native/git must not carry the build machine's home directory into the binary.
+        OTHER_CFLAGS: ["$(inherited)", "$(DSH_MACRO_PREFIX_MAP)"]
+  # The widget extension: the Live Activity (the app starts and updates it) and the
+  # home and lock screen widgets (they draw the snapshot the app writes).
+  LiveActivity:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LiveActivity
+      - path: Shared
+    info:
+      path: LiveActivity/Info.plist
+      properties:
+        # Which edition, as the app's DshEdition: the call's lock screen shows the AI label in the
+        # mainland edition only.
+        DshEdition: $(DSH_EDITION)
+        CFBundleDisplayName: $(DSH_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: en
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        DshAppGroup: $(DSH_APP_GROUP)
+        DshURLScheme: $(DSH_URL_SCHEME)
+    dependencies:
+      # 闹钟的锁屏呈现（AlarmActivity.swift）要它。和 App target 同理：部署目标
+      # 是 17.0，AlarmKit 要 26.0，必须 weak link。
+      - sdk: AlarmKit.framework
+        weak: true
+    entitlements:
+      path: LiveActivity/DshLiveActivity.entitlements
+      properties:
+        com.apple.security.application-groups: ["$(DSH_APP_GROUP)"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(DSH_BUNDLE_ID).LiveActivity
+  # The share extension: what another app shares (text, links, pictures, files) is copied into
+  # the App Group container and the app is opened on the composer it goes to (Shared/ShareInbox.swift).
+  # No engine here: nothing is sent from the extension.
+  Share:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+      - path: Shared/ShareInbox.swift
+      - path: Shared/DshLink.swift
+      - path: Shared/IOS16Compat.swift
+      # Its strings live in the app's catalog: scripts/sync-strings.sh collects them with the app's.
+      - path: Shared/Localizable.xcstrings
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: $(DSH_DISPLAY_NAME)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [zh-Hans, zh-Hant, en, es, ja, ko]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            # The share sheet's top row: Bots and groups the app reported as sent to (DshIOS/ShareSuggestions.swift).
+            IntentsSupported: [INSendMessageIntent]
+            # Version 2: "file" means any file, whatever else it also is.
+            NSExtensionActivationDictionaryVersion: 2
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsImageWithMaxCount: 20
+              NSExtensionActivationSupportsMovieWithMaxCount: 5
+              NSExtensionActivationSupportsFileWithMaxCount: 20
+              NSExtensionActivationSupportsAttachmentsWithMaxCount: 20
+        DshAppGroup: $(DSH_APP_GROUP)
+        DshURLScheme: $(DSH_URL_SCHEME)
+        # Which edition: only the international one takes a Mini App file to import (ShareModel).
+        DshEdition: $(DSH_EDITION)
+    entitlements:
+      path: ShareExtension/DshShare.entitlements
+      properties:
+        com.apple.security.application-groups: ["$(DSH_APP_GROUP)"]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(DSH_BUNDLE_ID).Share
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+targets:
+  # The mainland China edition: the project settings above.
+  DshIOS:
+    templates: [App]
+    templateAttributes:
+      edition: ""
+  DshLiveActivity:
+    templates: [LiveActivity]
+  DshShare:
+    templates: [Share]
+  # The international edition: the same targets with the GlobalEdition settings. Archive the
+  # `DshIOSGlobal` scheme for「Fish Pocket Global」.
+  DshIOSGlobal:
+    templates: [App]
+    templateAttributes:
+      edition: Global
+    settings:
+      groups: [GlobalEdition]
+  DshLiveActivityGlobal:
+    templates: [LiveActivity]
+    settings:
+      groups: [GlobalEdition]
+  DshShareGlobal:
+    templates: [Share]
+    settings:
+      groups: [GlobalEdition]
+  # The engine's filesystem view (native/root): libc's path functions, and libSystem re-exported.
+  DshRoot:
+    type: framework
+    platform: iOS
+    sources:
+      - path: ../native/root/root.c
+      - path: ../native/root/root.h
+        headerVisibility: public
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(DSH_BUNDLE_ID).root
+        GENERATE_INFOPLIST_FILE: YES
+        DEFINES_MODULE: NO
+        SKIP_INSTALL: YES
+        OTHER_LDFLAGS: ["$(inherited)", "-Wl,-reexport-lSystem"]
+  # WebRTC's echo canceller (AEC3) for the voice call: the sources scripts/vendor-aec3.sh copied
+  # into native/aec3 and the C bridge in front of them, linked into the app.
+  DshAec3:
+    type: library.static
+    platform: iOS
+    sources:
+      - path: ../native/aec3
+        # Headers stay where they are (the search paths below); a static library copies none.
+        headerVisibility: project
+        excludes:
+          - "**/LICENSE"
+          - "**/PATENTS"
+    settings:
+      base:
+        HEADER_SEARCH_PATHS: ["$(SRCROOT)/../native/aec3/include", "$(SRCROOT)/../native/aec3/webrtc", "$(SRCROOT)/../native/aec3/abseil"]
+        CLANG_CXX_LANGUAGE_STANDARD: c++17
+        # Release-grade in every configuration: WebRTC's debug checks are far too slow for real time.
+        GCC_PREPROCESSOR_DEFINITIONS: ["NDEBUG", "WEBRTC_POSIX", "WEBRTC_MAC", "WEBRTC_IOS", "WEBRTC_APM_DEBUG_DUMP=0", "RTC_DISABLE_LOGGING", "WEBRTC_LIBRARY_IMPL"]
+        "GCC_PREPROCESSOR_DEFINITIONS[arch=arm64]": ["NDEBUG", "WEBRTC_POSIX", "WEBRTC_MAC", "WEBRTC_IOS", "WEBRTC_APM_DEBUG_DUMP=0", "RTC_DISABLE_LOGGING", "WEBRTC_LIBRARY_IMPL", "WEBRTC_ARCH_ARM64", "WEBRTC_HAS_NEON"]
+        GCC_OPTIMIZATION_LEVEL: "2"
+        GCC_WARN_INHIBIT_ALL_WARNINGS: YES
+        # RTC_CHECK puts __FILE__ into the binary: not the build machine's home directory.
+        OTHER_CFLAGS: ["$(inherited)", "$(DSH_MACRO_PREFIX_MAP)"]
+        SKIP_INSTALL: YES
+schemes:
+  # The app with a local App Store (StoreKit/FishPocket.storekit): the Fish Pocket packs and
+  # placeholder subscriptions, bought without a sandbox account. Only a run from Xcode uses it;
+  # the Fish Pocket service turns its purchases down (they are not the App Store's), so it is for
+  # the purchase pages and flow, not for crediting.
+  DshIOS StoreKit:
+    build:
+      targets:
+        DshIOS: all
+    run:
+      config: Debug
+      storeKitConfiguration: StoreKit/FishPocket.storekit

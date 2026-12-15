@@ -1,0 +1,99 @@
+{
+  "identifier": "5F1C0D2A",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "9.9",
+      "familyShareable": false,
+      "internalID": "10000001",
+      "localizations": [
+        {
+          "description": "Fish Pocket 积分包",
+          "displayName": "9,900 积分",
+          "locale": "zh_CN"
+        }
+      ],
+      "productID": "com.wsw.dshios.credits.9900",
+      "referenceName": "Credits 9900",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "49.9",
+      "familyShareable": false,
+      "internalID": "10000002",
+      "localizations": [
+        {
+          "description": "Fish Pocket 积分包",
+          "displayName": "49,900 积分",
+          "locale": "zh_CN"
+        }
+      ],
+      "productID": "com.wsw.dshios.credits.49900",
+      "referenceName": "Credits 49900",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "zh_CN",
+    "_storefront": "CHN",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "10000010",
+      "localizations": [],
+      "name": "Fish Pocket",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "98",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "10000011",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "每月 110,000 积分",
+              "displayName": "Plus",
+              "locale": "zh_CN"
+            }
+          ],
+          "productID": "com.wsw.dshios.sub.plus",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Plus Monthly (placeholder)",
+          "subscriptionGroupID": "10000010",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "48",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "10000012",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "每月 50,000 积分",
+              "displayName": "Go",
+              "locale": "zh_CN"
+            }
+          ],
+          "productID": "com.wsw.dshios.sub.go",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Go Monthly (placeholder)",
+          "subscriptionGroupID": "10000010",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

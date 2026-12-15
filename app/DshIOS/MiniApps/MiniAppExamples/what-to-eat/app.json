@@ -1,0 +1,31 @@
+{
+  "name": {
+    "zh-Hans": "吃什么",
+    "zh-Hant": "吃什麼",
+    "en": "What to Eat",
+    "ja": "なに食べる？",
+    "ko": "뭐 먹지?",
+    "es": "¿Qué como?"
+  },
+  "icon": "🍜",
+  "color": "#F5A524",
+  "sdk": "1.1",
+  "permissions": {
+    "location": {
+      "zh-Hans": "按你所在的位置，推荐附近能吃的店",
+      "zh-Hant": "依你所在的位置，推薦附近能吃的店",
+      "en": "To suggest places to eat near where you are",
+      "ja": "いる場所の近くで食べられるお店をおすすめするため",
+      "ko": "지금 있는 곳 근처에서 먹을 만한 가게를 추천하려고 해요",
+      "es": "Para recomendarte sitios para comer cerca de donde estás"
+    }
+  },
+  "description": {
+    "zh-Hans": "点一下，AI 帮你挑附近吃什么",
+    "zh-Hant": "點一下，AI 幫你挑附近吃什麼",
+    "en": "One tap and AI picks somewhere nearby to eat",
+    "ja": "タップするだけで、AI が近くのお店を選んでくれる",
+    "ko": "한 번 누르면 AI가 근처에서 먹을 곳을 골라 줘요",
+    "es": "Un toque y la IA te elige dónde comer cerca"
+  }
+}

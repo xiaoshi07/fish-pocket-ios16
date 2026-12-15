@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="warm" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#FF8A6B"/>
+      <stop offset="0.55" stop-color="#E8456B"/>
+      <stop offset="1" stop-color="#B8235A"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0" cy="0" r="0.8">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vinyl" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.3" stop-color="#33232F"/>
+      <stop offset="1" stop-color="#140C12"/>
+    </radialGradient>
+    <linearGradient id="label" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC56B"/>
+      <stop offset="1" stop-color="#FF8A6B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#warm)"/>
+  <rect width="1024" height="1024" fill="url(#shine)"/>
+  <!-- The record. -->
+  <g transform="translate(470 560)">
+    <circle r="330" fill="url(#vinyl)"/>
+    <g fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="5">
+      <circle r="290"/>
+      <circle r="250"/>
+      <circle r="210"/>
+      <circle r="170"/>
+    </g>
+    <path d="M-236 -150 A280 280 0 0 1 -40 -276" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="20" stroke-linecap="round"/>
+    <circle r="118" fill="url(#label)"/>
+    <circle r="14" fill="#140C12"/>
+  </g>
+  <!-- A note rising from it. -->
+  <g fill="#fff">
+    <path d="M770 150 v300 a74 74 0 1 1 -46 -68 V250 l-150 34 v214 a74 74 0 1 1 -46 -68 V220 z" transform="translate(70 30)"/>
+  </g>
+  <!-- Sparkles. -->
+  <g fill="#fff" fill-opacity="0.9">
+    <path d="M196 190 l16 44 44 16 -44 16 -16 44 -16 -44 -44 -16 44 -16z"/>
+    <path d="M880 760 l11 30 30 11 -30 11 -11 30 -11 -30 -30 -11 30 -11z"/>
+  </g>
+</svg>

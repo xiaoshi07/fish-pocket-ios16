@@ -1,0 +1,31 @@
+{
+  "name": {
+    "zh-Hans": "出门天气",
+    "zh-Hant": "出門天氣",
+    "en": "Out the Door",
+    "ja": "おでかけ天気",
+    "ko": "외출 날씨",
+    "es": "Antes de salir"
+  },
+  "icon": "🌤️",
+  "color": "#3FA9F5",
+  "sdk": "1.1",
+  "permissions": {
+    "location": {
+      "zh-Hans": "查你所在位置的天气",
+      "zh-Hant": "查詢你所在位置的天氣",
+      "en": "To show the weather where you are",
+      "ja": "いる場所の天気を表示するため",
+      "ko": "지금 있는 곳의 날씨를 보여 주려고 해요",
+      "es": "Para mostrarte el tiempo donde estás"
+    }
+  },
+  "description": {
+    "zh-Hans": "看看今天的天气，问问 AI 怎么穿、带不带伞",
+    "zh-Hant": "看看今天的天氣，問問 AI 怎麼穿、要不要帶傘",
+    "en": "Today's weather, and AI on what to wear and whether to take an umbrella",
+    "ja": "今日の天気と、何を着るか、傘がいるかを AI に聞ける",
+    "ko": "오늘 날씨를 보고, 뭘 입을지 우산이 필요한지 AI에게 물어봐요",
+    "es": "El tiempo de hoy, y la IA te dice qué ponerte y si llevar paraguas"
+  }
+}

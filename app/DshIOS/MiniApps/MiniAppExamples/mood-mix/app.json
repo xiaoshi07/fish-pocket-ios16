@@ -1,0 +1,31 @@
+{
+  "name": {
+    "zh-Hans": "心情点歌",
+    "zh-Hant": "心情點歌",
+    "en": "Mood Mix",
+    "ja": "気分でプレイリスト",
+    "ko": "기분 따라 플레이리스트",
+    "es": "Música según tu ánimo"
+  },
+  "icon": "🎧",
+  "color": "#E8456B",
+  "sdk": "1.1",
+  "permissions": {
+    "music": {
+      "zh-Hans": "在 Apple Music 里找 AI 挑的歌，试听，并交给「音乐」App 播放",
+      "zh-Hant": "在 Apple Music 裡找 AI 挑的歌、試聽，並交給「音樂」App 播放",
+      "en": "To find the songs the AI picks on Apple Music, play previews and hand them to the Music app",
+      "ja": "AI が選んだ曲を Apple Music で探して試聴し、「ミュージック」App で再生するため",
+      "ko": "AI가 고른 곡을 Apple Music에서 찾아 미리 듣고 '음악' 앱에서 재생하려고 해요",
+      "es": "Para buscar en Apple Music las canciones que elige la IA, escuchar fragmentos y pasarlas a la app Música"
+    }
+  },
+  "description": {
+    "zh-Hans": "说说现在的心情，AI 从 Apple Music 里给你挑一组歌",
+    "zh-Hant": "說說現在的心情，AI 從 Apple Music 裡幫你挑一組歌",
+    "en": "Say how you feel and AI picks a set of songs from Apple Music",
+    "ja": "いまの気分を伝えると、AI が Apple Music から曲を選んでくれる",
+    "ko": "지금 기분을 말하면 AI가 Apple Music에서 노래를 골라 줘요",
+    "es": "Cuenta cómo te sientes y la IA te elige canciones de Apple Music"
+  }
+}

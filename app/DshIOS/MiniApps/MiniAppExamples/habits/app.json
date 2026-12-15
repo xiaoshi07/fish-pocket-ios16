@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh-Hans": "习惯打卡",
+    "zh-Hant": "習慣打卡",
+    "en": "Habits",
+    "ja": "習慣チェック",
+    "ko": "습관 체크",
+    "es": "Hábitos"
+  },
+  "icon": "✅",
+  "color": "#23B26D",
+  "sdk": "1.1",
+  "description": {
+    "zh-Hans": "每天打个卡，看连续了几天，一周有没有偷懒",
+    "zh-Hant": "每天打個卡，看連續了幾天，一週有沒有偷懶",
+    "en": "Check off your daily habits and keep the streak going",
+    "ja": "毎日の習慣をチェックして、連続記録を伸ばそう",
+    "ko": "매일 습관을 체크하고 연속 기록을 이어가요",
+    "es": "Marca tus hábitos cada día y mantén la racha"
+  }
+}

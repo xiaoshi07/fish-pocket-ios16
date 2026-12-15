@@ -1,0 +1,70 @@
+name: 商用授权和改造版说明 / Commercial license & fork notice
+description: 商用前申请授权，或公开发布改造版前提交说明 / Request a commercial license, or give notice before publishing a modified version
+body:
+  - type: markdown
+    attributes:
+      value: |
+        自己用、改了自己用、给本仓库提 PR，都不用填这张表。只有下面两种情况需要（详见 README「许可证」和 [LICENSE](https://github.com/imsai-sh/fish-pocket/blob/main/LICENSE) 末尾的附加条款）：
+
+        - **商用**：拿 Fish Pocket 或它的改造版去卖、收费分发、加内购或广告、打包进收费的产品或服务之前，先取得作者的书面授权。
+        - **公开发布改造版**：发布之前，说明改了什么、做什么用、打算怎么发。改造版要写明基于 Fish Pocket 并附上本仓库链接，换成自己的名称和图标。
+
+        标题里写明是「申请商用授权」还是「改造版说明」。这里是公开的，不要填联系方式以外的私人信息。
+
+        ---
+
+        Personal use, modifying for yourself and sending PRs here need no notice. Use this form only in two cases (see the Additional Terms at the end of [LICENSE](https://github.com/imsai-sh/fish-pocket/blob/main/LICENSE)):
+
+        - **Commercial use**: get the author's written permission before selling Fish Pocket or a modified version, distributing it for a fee, adding in-app purchases or ads, or bundling it into a paid product or service.
+        - **Publishing a modified version**: before publishing, tell us what you changed, what it's for and how you'll distribute it. It must say it's based on Fish Pocket, link to this repository, and use its own name and icon.
+
+        Put "Commercial license request" or "Fork notice" in the title. This is public, so don't share private information other than a contact.
+
+  - type: input
+    id: name
+    attributes:
+      label: 产品或改造版的名称 / Name
+    validations:
+      required: true
+
+  - type: textarea
+    id: changes
+    attributes:
+      label: 改了什么 / Changes
+      description: 相对 Fish Pocket 改了哪些功能、界面、名称和图标。没改的写「未修改」。 / What you changed from Fish Pocket (features, UI, name, icon). Write "unmodified" if nothing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 做什么用 / Purpose
+      description: 给谁用、解决什么问题。商用的写清楚怎么收费（售价、内购、订阅、广告、打包进哪个服务）。 / Who it's for and what it does. For commercial use, explain how you charge (price, in-app purchases, subscription, ads, bundled service).
+    validations:
+      required: true
+
+  - type: textarea
+    id: distribution
+    attributes:
+      label: 打算怎么发布 / Distribution
+      description: 源码放在哪、安装包从哪里发（App Store、TestFlight、网站、只给自己的设备），面向哪些地区。 / Where the source lives, how builds are distributed (App Store, TestFlight, website, own devices only), and which regions.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: 确认 / Confirm
+      options:
+        - label: 我会写明基于 Fish Pocket 并附上本仓库链接，保留 LICENSE 和 THIRD_PARTY_NOTICES.md / I will state it's based on Fish Pocket, link to this repository, and keep LICENSE and THIRD_PARTY_NOTICES.md
+          required: true
+        - label: 我会换成自己的名称和图标，不当作官方版本发布；吉祥物图片按 CC BY-NC-SA 4.0 不可商用 / I will use my own name and icon and not present it as official; the mascot images are CC BY-NC-SA 4.0 and not for commercial use
+          required: true
+
+  - type: input
+    id: contact
+    attributes:
+      label: 联系方式 / Contact
+      description: 选填。不填的话我们就在这个 issue 里回复。 / Optional. Otherwise we'll reply in this issue.
+    validations:
+      required: false

@@ -1,0 +1,6 @@
+# Command-line Debug builds (scripts/local-env.sh) map source paths to fixed prefixes so checkouts
+# share one compilation cache, so their debug info names source files by /^src (app/), /^native and
+# /^vendor rather than by this checkout's path. This maps them back, for breakpoints by file and line
+# and for source listings. Builds from Xcode keep real paths and don't need it. In lldb, attached to
+# such a build: command source app/lldb/lldbinit
+command script import -c source_map.py

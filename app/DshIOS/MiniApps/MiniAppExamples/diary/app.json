@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh-Hans": "日记",
+    "zh-Hant": "日記",
+    "en": "Journal",
+    "ja": "日記",
+    "ko": "일기",
+    "es": "Diario"
+  },
+  "icon": "📔",
+  "color": "#6E5BD9",
+  "sdk": "1.1",
+  "description": {
+    "zh-Hans": "每天写几句，记下心情，翻翻以前的自己",
+    "zh-Hant": "每天寫幾句，記下心情，翻翻以前的自己",
+    "en": "A few lines a day, how you felt, and a look back",
+    "ja": "毎日少しずつ書いて、気分を残し、昔の自分を読み返す",
+    "ko": "매일 몇 줄 쓰고, 기분을 남기고, 지난날을 돌아봐요",
+    "es": "Unas líneas al día, cómo te sentías y una mirada atrás"
+  }
+}

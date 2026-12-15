@@ -1,0 +1,51 @@
+# 在 issue 或 PR 的评论里写 @claude，让 Claude Code 在 GitHub 的 macOS 运行器上干活。
+# 用的是订阅的 OAuth token（CLAUDE_CODE_OAUTH_TOKEN），存在 `claude` 环境里，
+# 只有 main 上的 workflow 拿得到。所以这里只接 issues 和 issue_comment 两种事件：
+# 它们都在默认分支上运行；PR 的行内评审评论（pull_request_review_comment）运行在
+# refs/pull/N/merge 上，环境会拒绝，不接。
+#
+# 只响应 imsai-sh 本人：别人（包括协作者）写 @claude 不会运行，免得消耗订阅额度。
+# 要放开某个人，把他的用户名加进下面的 `trusted` 列表。
+name: Claude Code
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+
+concurrency:
+  group: claude-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  claude:
+    if: |
+      contains(fromJSON('["imsai-sh"]'), github.event.sender.login) && (
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+      )
+    # 和 ios-build.yml 同一个镜像（Xcode 27），Claude 需要时能编译 App。
+    runs-on: xcode-27
+    timeout-minutes: 60
+    environment: claude
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # 不接 fork 的 PR（默认就是 false，写出来防止以后被误改）。
+          allow_fork_prs: "false"
+          # 需要 Claude 跑构建或测试时，在这里放开对应命令，例如：
+          # claude_args: |
+          #   --allowedTools "Bash(scripts/*),Bash(xcodebuild:*),Bash(npm:*),Bash(node:*)"

@@ -1,0 +1,5 @@
+{
+  "ds-bot": { "version": "0.4.7", "repository": "Fei2411/DS-Bot", "builtin": true },
+  "dsh-image-gen": { "version": "0.11.4", "repository": "shanliuling/dsh-image-gen", "builtin": true },
+  "@xrn1997/dsh-session-delete": { "version": "0.14.1", "repository": "xrn1997/dsh-session-delete", "builtin": true }
+}

@@ -1,0 +1,124 @@
+# Compile the app for the iOS simulator on every PR into main or release, without signing or running it.
+# Pushes to release are not built here: they only carry commits already checked on main or in a PR.
+# The same steps as scripts/run-sim.sh up to `xcodebuild build`: fetch nodejs-mobile,
+# Python and FFmpeg, build libgit2, assemble the engine tree, generate the project, compile.
+# macOS minutes are dear on a private repo: the downloaded / built vendor/ is
+# cached by the hash of the script that makes it, and docs-only changes skip.
+name: iOS build
+
+on:
+  pull_request:
+    branches: [main, release]
+    paths-ignore: ["docs/**", "**/*.md"]
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**/*.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # The Xcode the app is built with everywhere else: local builds and Xcode Cloud are on
+    # Xcode 27, and an older compiler here fails code they accept (it gave up type-checking a
+    # long SwiftUI body). `xcode-27` is GitHub's macOS 27 image, a preview for now.
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+
+      - name: Xcode
+        # The image's default is 27.1; local builds are on 27.2.
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          xcodebuild -version
+
+      - name: Cache nodejs-mobile
+        id: nodejs-mobile
+        uses: actions/cache@v5
+        with:
+          path: |
+            vendor/nodejs-mobile/ios
+            vendor/nodejs-mobile/rooted
+          key: nodejs-mobile-${{ hashFiles('scripts/fetch-nodejs-mobile.sh', 'scripts/build-nodejs-mobile.sh') }}
+
+      # The published framework. When build-nodejs-mobile.sh changed since, this stops:
+      # Node is not compiled here, the new framework has to be published first.
+      - name: Fetch nodejs-mobile
+        if: steps.nodejs-mobile.outputs.cache-hit != 'true'
+        run: scripts/fetch-nodejs-mobile.sh
+
+      - name: Cache Python
+        id: python
+        uses: actions/cache@v5
+        with:
+          path: |
+            vendor/python/ios
+            vendor/python/rooted
+          key: python-${{ hashFiles('scripts/fetch-python.sh') }}
+
+      - name: Fetch Python
+        if: steps.python.outputs.cache-hit != 'true'
+        run: scripts/fetch-python.sh
+
+      # A path function new to Node would slip past native/root: stop here instead.
+      - name: Check NodeMobile imports
+        run: scripts/check-root-imports.sh
+
+      # Only the installed slices and the xcframework; the source and build trees stay out.
+      - name: Cache libgit2
+        id: libgit2
+        uses: actions/cache@v5
+        with:
+          path: |
+            vendor/libgit2/Libgit2.xcframework
+            vendor/libgit2/ios-arm64
+            vendor/libgit2/ios-arm64-simulator
+            vendor/libgit2/macos
+          key: libgit2-${{ runner.os }}-${{ hashFiles('scripts/build-libgit2.sh') }}
+
+      - name: Build libgit2
+        if: steps.libgit2.outputs.cache-hit != 'true'
+        run: scripts/build-libgit2.sh
+
+      # Only the xcframework; the download, source and build trees stay out.
+      - name: Cache FFmpeg
+        id: ffmpeg
+        uses: actions/cache@v5
+        with:
+          path: vendor/ffmpeg/FFmpeg.xcframework
+          key: ffmpeg-${{ runner.os }}-${{ hashFiles('scripts/fetch-ffmpeg.sh', 'scripts/build-ffmpeg.sh', 'native/ffmpeg/**') }}
+
+      # The published framework, or a build from source when native/ffmpeg changed since.
+      - name: Fetch FFmpeg
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        run: scripts/fetch-ffmpeg.sh
+
+      - name: Assemble engine
+        run: scripts/build-engine.sh
+
+      - name: Generate project
+        run: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          cd app && xcodegen generate --quiet
+
+      # The vendored xcframeworks are arm64 only; a generic destination would add x86_64.
+      - name: Compile (iOS simulator)
+        working-directory: app
+        run: |
+          xcodebuild -project DshIOS.xcodeproj -scheme DshIOS \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build/DerivedData -skipPackagePluginValidation \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO \
+            build -quiet

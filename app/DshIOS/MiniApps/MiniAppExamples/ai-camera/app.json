@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh-Hans": "AI 相机",
+    "zh-Hant": "AI 相機",
+    "en": "AI Camera",
+    "ja": "AIカメラ",
+    "ko": "AI 카메라",
+    "es": "Cámara IA"
+  },
+  "icon": "📸",
+  "color": "#F59A12",
+  "sdk": "1.1",
+  "description": {
+    "zh-Hans": "拍一张照片问 AI：这是什么、翻译文字、估算热量、讲题",
+    "zh-Hant": "拍一張照片問 AI：這是什麼、翻譯文字、估算熱量、講解題目",
+    "en": "Snap a photo and ask AI what it is, what it says, and more",
+    "ja": "写真を撮って AI に聞く：これは何？翻訳、カロリー、問題の解説",
+    "ko": "사진을 찍어 AI에게 물어봐요: 뭔지, 번역, 칼로리, 문제 풀이",
+    "es": "Haz una foto y pregunta a la IA qué es, qué dice y más"
+  }
+}

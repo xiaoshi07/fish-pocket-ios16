@@ -1,0 +1,169 @@
+:root {
+  --ink: #12304a;
+  --muted: rgba(18, 48, 74, 0.62);
+  --card: rgba(255, 255, 255, 0.62);
+  --line: rgba(18, 48, 74, 0.1);
+  --accent: #1e88e5;
+  --on-accent: #ffffff;
+  --sky-top: #8fd0ff;
+  --sky-bottom: #e8f6ff;
+  --sky-edge: var(--sky-top);
+  --sky-glow: var(--sky-bottom);
+  --round: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif;
+  --spring: cubic-bezier(0.2, 0.9, 0.25, 1);
+  color-scheme: light dark;
+}
+
+/* The sky behind the page follows the weather. */
+.sky-cloudy { --sky-top: #b6c7d6; --sky-bottom: #eef2f6; }
+.sky-rain { --sky-top: #8ea6bd; --sky-bottom: #dfe7ef; --accent: #3b6ea8; }
+.sky-storm { --sky-top: #6f7d94; --sky-bottom: #cfd5df; --accent: #5a4fb0; }
+.sky-snow { --sky-top: #cfe3f5; --sky-bottom: #f6fbff; }
+.sky-fog { --sky-top: #c8cdd2; --sky-bottom: #f0f1f2; --accent: #59708a; }
+.sky-night { --sky-top: #24345c; --sky-bottom: #4b5d8a; --ink: #f1f5ff; --muted: rgba(241, 245, 255, 0.7); --card: rgba(255, 255, 255, 0.12); --line: rgba(241, 245, 255, 0.14); --accent: #ffd36b; --on-accent: #1d2440; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --sky-edge: var(--sky-bottom); --sky-glow: var(--sky-top); }
+  .page {
+    --ink: #eef5fc;
+    --muted: rgba(238, 245, 252, 0.68);
+    --card: rgba(255, 255, 255, 0.1);
+    --line: rgba(238, 245, 252, 0.12);
+    --accent: #5fb4ff;
+    --on-accent: #08203a;
+  }
+  :root, .sky-clear { --sky-top: #0f3a63; --sky-bottom: #0a1c30; }
+  .sky-cloudy { --sky-top: #34404d; --sky-bottom: #161c23; }
+  .sky-rain { --sky-top: #243548; --sky-bottom: #10171f; }
+  .sky-storm { --sky-top: #2b2845; --sky-bottom: #11101c; --accent: #a99cff; --on-accent: #17142c; }
+  .sky-snow { --sky-top: #33495f; --sky-bottom: #141d27; }
+  .sky-fog { --sky-top: #3a3f45; --sky-bottom: #18191b; }
+  .sky-night { --sky-top: #101935; --sky-bottom: #060a18; --accent: #ffd36b; --on-accent: #1d2440; }
+}
+
+* { box-sizing: border-box; }
+
+/* The page sits on the sky: one colour at the edges, which the app's top bar and the strip
+   under the page take too, and a glow behind the weather. */
+html { min-height: 100%; background: radial-gradient(130% 42vh at 50% 38vh, var(--sky-glow), transparent 88%) no-repeat var(--sky-edge); }
+
+html, body { margin: 0; font-family: var(--round); -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+button:disabled { cursor: default; }
+h1, h2, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+a { color: inherit; }
+
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px calc(28px + env(safe-area-inset-bottom));
+  color: var(--ink);
+}
+.page > * { width: min(100%, 480px); }
+
+/* The place and refresh. */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  background: var(--card);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  font-size: 16px;
+  font-weight: 700;
+}
+.place .pin { width: 18px; height: 18px; }
+.place { min-width: 0; }
+.place span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.place .pin, .place .chevron { flex: none; }
+.chevron { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; }
+.pin path { fill: currentColor; }
+.pin circle { fill: var(--sky-top); }
+.refresh { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--card); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.refresh svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.refresh.turning svg { animation: turn 1s linear infinite; }
+.refresh:disabled { opacity: 0.6; }
+
+.picker { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: var(--card); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: rise 0.35s var(--spring) both; }
+.picker h2 { font-size: 14px; color: var(--muted); font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 8px 13px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; }
+.chip .pin { width: 15px; height: 15px; }
+.chip.on { background: var(--accent); color: var(--on-accent); box-shadow: none; font-weight: 700; }
+.chip.on .pin circle { fill: var(--accent); }
+
+.problem { padding: 12px 14px; border-radius: 16px; background: var(--card); font-size: 15px; line-height: 1.45; text-align: center; }
+
+/* Now. */
+.waiting, .now { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.waiting { gap: 10px; padding: 12vh 0; color: var(--muted); font-size: 16px; }
+.now { padding: 6px 0 4px; transition: opacity 0.3s; }
+.now.dim { opacity: 0.55; }
+.big-emoji { font-size: 92px; line-height: 1.1; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.15)); }
+.floating { animation: float 5s ease-in-out infinite; }
+.temperature { font-size: 88px; font-weight: 300; line-height: 1; letter-spacing: -0.04em; margin-left: 0.12em; font-variant-numeric: tabular-nums; }
+.condition { font-size: 22px; font-weight: 700; margin-top: 4px; }
+.feels { color: var(--muted); font-size: 15px; margin-top: 6px; }
+.stats { display: flex; justify-content: center; gap: 8px; margin-top: 16px; width: 100%; }
+.stat { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 10px 6px; border-radius: 16px; background: var(--card); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.stat small { font-size: 12px; color: var(--muted); font-weight: 600; }
+.stat b { font-size: 15px; font-weight: 700; white-space: nowrap; }
+
+/* Cards. */
+.card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 22px; background: var(--card); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: rise 0.45s var(--spring) both; }
+.card h2 { font-size: 14px; color: var(--muted); font-weight: 700; }
+.card > header { display: flex; align-items: center; justify-content: space-between; }
+
+.advice .ask { display: flex; align-items: center; gap: 12px; }
+.advice .ask p { flex: 1; font-size: 15px; line-height: 1.4; }
+.go { min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 15px; white-space: nowrap; transition: transform 0.15s var(--spring); }
+.go:active { transform: scale(0.95); }
+.thinking { font-size: 16px; color: var(--muted); padding: 4px 0; animation: rise 0.35s var(--spring) both; }
+.tips { display: flex; flex-direction: column; gap: 10px; }
+.tips li { display: grid; grid-template-columns: 30px 1fr; grid-template-rows: auto auto; column-gap: 8px; animation: rise 0.4s var(--spring) both; }
+.tips li:nth-child(2) { animation-delay: 80ms; }
+.tips li:nth-child(3) { animation-delay: 160ms; }
+.tips span { grid-row: span 2; font-size: 24px; line-height: 1.2; }
+.tips small { font-size: 12px; color: var(--muted); font-weight: 700; }
+.tips p { font-size: 16px; line-height: 1.4; }
+.stamp, .note { font-size: 12px; color: var(--muted); }
+.note { font-size: 14px; }
+.text-button { color: var(--accent); font-size: 14px; font-weight: 700; padding: 4px; }
+
+.hours { display: flex; gap: 4px; overflow-x: auto; margin: 0 -14px; padding: 0 14px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.hours::-webkit-scrollbar { display: none; }
+.hours li { flex: none; width: 54px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 0; animation: rise 0.4s var(--spring) both; animation-delay: calc(var(--order) * 30ms); }
+.hour { font-size: 13px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.hour-emoji { font-size: 26px; line-height: 1; }
+.hours b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.rain { font-size: 11px; color: var(--accent); font-weight: 700; min-height: 14px; white-space: nowrap; }
+
+.days { display: flex; flex-direction: column; }
+.days li { display: grid; grid-template-columns: 4.2em 30px 3.6em 2.6em 1fr 2.6em; align-items: center; gap: 6px; padding: 9px 0; }
+.days li + li { box-shadow: inset 0 1px 0 var(--line); }
+.day-name { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-emoji { font-size: 22px; text-align: center; }
+.low, .high { font-size: 16px; font-variant-numeric: tabular-nums; text-align: right; }
+.low { color: var(--muted); }
+.range { position: relative; height: 6px; border-radius: 3px; background: var(--line); }
+.range i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: linear-gradient(90deg, #6cc3ff, #ffc76b 60%, #ff8a5c); }
+
+.foot { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 6px; color: var(--muted); font-size: 12px; }
+.weather-mark { display: inline-flex; align-items: center; min-height: 24px; font-size: 13px; font-weight: 600; text-decoration: none; }
+.weather-mark img { height: 14px; width: auto; display: block; }
+
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+}

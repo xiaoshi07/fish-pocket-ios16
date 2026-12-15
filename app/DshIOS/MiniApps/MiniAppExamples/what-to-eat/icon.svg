@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="warm" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#FFD36B"/>
+      <stop offset="0.5" stop-color="#FFAE2E"/>
+      <stop offset="1" stop-color="#F0800F"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="0" cy="0" r="0.8">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFF1DA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#warm)"/>
+  <rect width="1024" height="1024" fill="url(#shine)"/>
+  <!-- Shake lines either side. -->
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="40" stroke-opacity="0.75">
+    <path d="M150 400c-40 80-40 180 0 260"/>
+    <path d="M874 400c40 80 40 180 0 260"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="34" stroke-opacity="0.4">
+    <path d="M78 350c-60 110-60 250 0 360"/>
+    <path d="M946 350c60 110 60 250 0 360"/>
+  </g>
+  <g transform="rotate(-9 512 560)">
+    <!-- Steam. -->
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="30" stroke-opacity="0.8">
+      <path d="M400 330c-30-34 30-56 0-96s30-60 0-92"/>
+      <path d="M512 310c-30-34 30-56 0-96s30-60 0-92"/>
+    </g>
+    <!-- Chopsticks. -->
+    <g stroke="#8A4B12" stroke-linecap="round" stroke-width="30">
+      <path d="M700 150L560 490"/>
+      <path d="M770 180L600 500"/>
+    </g>
+    <!-- Noodles in broth. -->
+    <ellipse cx="512" cy="500" rx="300" ry="62" fill="#F6B648"/>
+    <g fill="none" stroke="#FFF3C4" stroke-linecap="round" stroke-width="20">
+      <path d="M262 510c36-36 74 22 112-14s74 22 112-14 74 22 112-14 74 22 112-14 60 18 88 0"/>
+      <path d="M300 474c36-28 70 14 106-12s70 16 106-10 70 16 106-10"/>
+    </g>
+    <circle cx="390" cy="476" r="40" fill="#FFFDF6"/>
+    <circle cx="390" cy="476" r="20" fill="#FFB020"/>
+    <g fill="#2FAE6A">
+      <circle cx="600" cy="468" r="13"/>
+      <circle cx="646" cy="494" r="11"/>
+      <circle cx="560" cy="506" r="10"/>
+    </g>
+    <!-- The bowl. -->
+    <path d="M512 838c-38 0-62-8-62-8l-16 52h156l-16-52s-24 8-62 8z" fill="#E36F0A"/>
+    <path d="M196 500 A316 330 0 0 0 828 500 Z" fill="url(#bowl)"/>
+    <path d="M196 500 A316 330 0 0 0 828 500 Z" fill="none" stroke="#C25A05" stroke-opacity="0.12" stroke-width="8"/>
+    <path d="M250 610 Q512 712 774 610" fill="none" stroke="#EF4B3F" stroke-width="26" stroke-linecap="round"/>
+    <path d="M290 680 Q512 760 734 680" fill="none" stroke="#EF4B3F" stroke-opacity="0.35" stroke-width="16" stroke-linecap="round"/>
+  </g>
+</svg>

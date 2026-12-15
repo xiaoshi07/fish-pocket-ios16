@@ -1,0 +1,31 @@
+{
+  "name": {
+    "zh-Hans": "倒数日",
+    "zh-Hant": "倒數日",
+    "en": "Days",
+    "ja": "カウントダウン",
+    "ko": "디데이",
+    "es": "Días"
+  },
+  "icon": "📅",
+  "color": "#4F6BFF",
+  "sdk": "1.0",
+  "description": {
+    "zh-Hans": "离重要的日子还有几天，或者已经过去几天",
+    "zh-Hant": "離重要的日子還有幾天，或已經過了幾天",
+    "en": "Days until the dates that matter, or since",
+    "ja": "大切な日まであと何日、または何日経ったか",
+    "ko": "중요한 날까지 남은 날, 또는 지난 날",
+    "es": "Cuántos días faltan para tus fechas, o cuántos han pasado"
+  },
+  "permissions": {
+    "calendar": {
+      "zh-Hans": "从日历里挑生日、纪念日来倒数",
+      "zh-Hant": "從行事曆裡挑生日、紀念日來倒數",
+      "en": "To pick birthdays and anniversaries from your calendar to count down to",
+      "ja": "カレンダーから誕生日や記念日を選んでカウントダウンするため",
+      "ko": "캘린더에서 생일이나 기념일을 골라 디데이로 만들려고 해요",
+      "es": "Para elegir cumpleaños y aniversarios de tu calendario y contar los días"
+    }
+  }
+}
